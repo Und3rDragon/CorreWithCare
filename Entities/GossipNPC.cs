@@ -47,6 +47,8 @@ public class GossipNPC : BaseEntity
     // 主对话播完且勾了 endLevel：等过场收尾后再结束关卡
     private bool pendingCompleteLevel;
 
+    private float talkVisible = -1f;
+
     public GossipNPC(EntityData data, Vector2 offset, EntityID id) : base(data, offset)
     {
         mainDialogs = SplitDialogIds(data.Attr("mainDialogIds"));
@@ -92,6 +94,8 @@ public class GossipNPC : BaseEntity
 
             talkerZone = new Rectangle((int) (left - Position.X), (int) (top - Position.Y), (int) (right - left), (int) (bottom - top));
         }
+
+        talkVisible = data.Float("iconVisibleDistance", -1f);
     }
 
     public override void Added(Scene scene)
@@ -110,6 +114,14 @@ public class GossipNPC : BaseEntity
     public override void Update()
     {
         base.Update();
+
+        Player player = SceneAs<Level>().Tracker.GetEntity<Player>();
+
+        if(talkVisible > 0f && player?.Scene != null)
+        {
+            vec2 distance = player.BottomCenter - BottomCenter;
+            talker.Visible = talkVisible > distance.Length();
+        }
 
         if (talker != null && !string.IsNullOrEmpty(onlyIfFlag))
         {

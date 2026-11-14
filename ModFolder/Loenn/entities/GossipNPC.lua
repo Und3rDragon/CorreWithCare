@@ -43,6 +43,7 @@ moreCustomNpc.placements = {
         onlyIfFlagInverted = false,
         setFlagInverted = false,
         customFont = ""
+        iconVisibleDistance = -1,
     }
 }
 
