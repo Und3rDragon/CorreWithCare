@@ -72,3 +72,43 @@ entities.CorreWithCare/GossipNPC.attributes.name.setFlagInverted=Set Flag Invert
 entities.CorreWithCare/GossipNPC.attributes.description.setFlagInverted=Set the "Set Flag" to false instead of true.
 entities.CorreWithCare/GossipNPC.attributes.name.customFont=Custom Font
 entities.CorreWithCare/GossipNPC.attributes.description.customFont=Font name used to render this NPC's dialog. Empty uses the default font.
+
+# ================= Bulb Refill
+
+entities.SparkyHelper/BulbRefill.placements.name.BulbRefill=Bulb Refill
+
+entities.SparkyHelper/BulbRefill.attributes.description.sprite=The SpriteBank tag of the refill's sprite\nIt should be defined in SparkyHelper's Graphics/Sprites.xml\nDefault "SparkyHelper_BulbRefill" uses the vanilla refill look
+entities.SparkyHelper/BulbRefill.attributes.description.spriteColor=Tint applied to the sprite
+entities.SparkyHelper/BulbRefill.attributes.description.respawnTime=Seconds until the refill comes back after being collected
+entities.SparkyHelper/BulbRefill.attributes.description.onlyOnce=If enabled, the refill destroys itself after being collected and never respawns
+entities.SparkyHelper/BulbRefill.attributes.description.outlineColor=Color of the outline drawn around the sprite
+entities.SparkyHelper/BulbRefill.attributes.description.outlineWidth=Width of the outline, in pixels
+entities.SparkyHelper/BulbRefill.attributes.description.bloomAlpha=Bloom intensity
+entities.SparkyHelper/BulbRefill.attributes.description.bloomRadius=Bloom radius
+entities.SparkyHelper/BulbRefill.attributes.description.waveFrequency=Frequency of the floating animation
+entities.SparkyHelper/BulbRefill.attributes.description.waveRadius=Amplitude of the floating animation, in pixels
+entities.SparkyHelper/BulbRefill.attributes.description.waveMode=Motion of the floating animation\n"None" keeps the sprite still\n"Clockwise" and "CounterClockwise" make the sprite circle around the entity
+entities.SparkyHelper/BulbRefill.attributes.description.depth=Rendering depth
+
+# ================= Bulb Refill Wall
+
+entities.SparkyHelper/BulbRefillWall.placements.name.BulbRefillWall=Bulb Refill Wall
+
+entities.SparkyHelper/BulbRefillWall.attributes.description.width=Width of the wall region, in pixels
+entities.SparkyHelper/BulbRefillWall.attributes.description.height=Height of the wall region, in pixels
+entities.SparkyHelper/BulbRefillWall.attributes.description.sprite=The SpriteBank tag of the refill's sprite\nIt should be defined in SparkyHelper's Graphics/Sprites.xml\nDefault "SparkyHelper_BulbRefill" uses the vanilla refill look
+entities.SparkyHelper/BulbRefillWall.attributes.description.spriteColor=Tint applied to the sprite
+entities.SparkyHelper/BulbRefillWall.attributes.description.borderColor=Color of the wall border\nLeave empty to use the default color
+entities.SparkyHelper/BulbRefillWall.attributes.description.borderAlpha=Opacity of the wall border
+entities.SparkyHelper/BulbRefillWall.attributes.description.innerColor=Color of the inner fill\nLeave empty to use the default color
+entities.SparkyHelper/BulbRefillWall.attributes.description.innerAlpha=Opacity of the inner fill
+entities.SparkyHelper/BulbRefillWall.attributes.description.respawnTime=Seconds until the refill comes back after being collected
+entities.SparkyHelper/BulbRefillWall.attributes.description.onlyOnce=If enabled, the refill destroys itself after being collected and never respawns
+entities.SparkyHelper/BulbRefillWall.attributes.description.outlineColor=Color of the outline drawn around the sprite
+entities.SparkyHelper/BulbRefillWall.attributes.description.outlineWidth=Width of the outline, in pixels
+entities.SparkyHelper/BulbRefillWall.attributes.description.bloomAlpha=Bloom intensity
+entities.SparkyHelper/BulbRefillWall.attributes.description.bloomRadius=Bloom radius
+entities.SparkyHelper/BulbRefillWall.attributes.description.waveFrequency=Frequency of the floating animation
+entities.SparkyHelper/BulbRefillWall.attributes.description.waveRadius=Amplitude of the floating animation, in pixels
+entities.SparkyHelper/BulbRefillWall.attributes.description.waveMode=Motion of the floating animation\n"None" keeps the sprite still\n"Clockwise" and "CounterClockwise" make the sprite circle around the entity
+entities.SparkyHelper/BulbRefillWall.attributes.description.depth=Rendering depth

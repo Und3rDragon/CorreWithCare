@@ -150,8 +150,6 @@ public static class NumberUtils
     #endregion
 
     #region vec2 扩展
-    /// <summary>获取向量角度（弧度）</summary>
-    public static float Angle(this vec2 vector) => MathF.Atan2(vector.Y, vector.X);
 
     /// <summary>向量乘以标量</summary>
     public static vec2 Mul(this vec2 vector, float scalar) => vector * scalar;
