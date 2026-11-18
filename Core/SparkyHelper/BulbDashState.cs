@@ -42,5 +42,6 @@ public class BulbDashState
             null);
 
         self.Add(new BulbExploionComponent());
+        self.Add(new BulbAuraComponent());
     }
 }
