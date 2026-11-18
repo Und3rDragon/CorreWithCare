@@ -5,6 +5,7 @@ namespace CorreWithCare.Components;
 /// <summary>
 /// 挂在玩家身上的爆炸能力输入组件：爆炸键按下且还有爆炸次数时消耗一次并触发爆炸。
 /// </summary>
+[exa.Credits("ricky06 for original codes")]
 public class BulbExploionComponent : Component
 {
     private const float InputBufferTime = 0.08f;

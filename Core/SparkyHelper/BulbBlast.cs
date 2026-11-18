@@ -3,6 +3,7 @@
 /// <summary>
 /// 爆炸的视觉表现：一圈向外扩散的电光冲击波，持续 0.4 秒后自动移除。
 /// </summary>
+[exa.Credits("ricky06 for original codes")]
 public class BulbBlast : Entity
 {
     private const float LifeTime = 0.4f;

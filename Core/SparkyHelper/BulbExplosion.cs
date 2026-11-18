@@ -10,6 +10,7 @@ namespace CorreWithCare.Core.SparkyHelper;
 /// 爆炸能力核心：消耗一次 BulbDashes 后把玩家朝指定方向高速弹射，
 /// 并激活爆炸范围内的冲刺开关与可触发平台。
 /// </summary>
+[exa.Credits("ricky06 for original codes")]
 public static class BulbExplosion
 {
     /// <summary>
