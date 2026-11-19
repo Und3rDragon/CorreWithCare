@@ -7,6 +7,7 @@ global using ccolor = CorreWithCare.Utils.ColorUtils.CorreColor;
 global using vec2 = Microsoft.Xna.Framework.Vector2;
 global using ien = System.Collections.IEnumerator;
 global using ldm = CorreWithCare.Core.LoadingManager;
+global using gr = CorreWithCare.Core.GlobalRoutines;
 
 namespace CorreWithCare.Utils;
 
