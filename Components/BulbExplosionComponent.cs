@@ -1,4 +1,5 @@
 ﻿using CorreWithCare.Core.SparkyHelper;
+using CorreWithCare.Core;
 
 namespace CorreWithCare.Components;
 
@@ -6,7 +7,7 @@ namespace CorreWithCare.Components;
 /// 挂在玩家身上的爆炸能力输入组件：爆炸键按下且还有爆炸次数时消耗一次并触发爆炸。
 /// </summary>
 [exa.Credits("ricky06 for original codes")]
-public class BulbExploionComponent : Component
+public class BulbExplosionComponent : BaseComponent
 {
     private const float InputBufferTime = 0.08f;
 
@@ -14,7 +15,7 @@ public class BulbExploionComponent : Component
 
     private float bufferTimer;
 
-    public BulbExploionComponent() : base(true, true)
+    public BulbExplosionComponent() : base(true, true)
     {
     }
 

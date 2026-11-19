@@ -9,11 +9,13 @@ using System.Threading.Tasks;
 
 namespace CorreWithCare.Components;
 
-public class BulbAuraComponent : BaseComponent
+public class BulbAura : BaseEntity
 {
-    public BulbAuraComponent() : base(true, true)
+    public BulbAura()
     {
         aura = GFX.Game["SparkyHelper/BulbAura"];
+
+        Depth = -1000000;
     }
     private MTexture aura;
     private float alpha = 0f;
@@ -37,6 +39,13 @@ public class BulbAuraComponent : BaseComponent
         rotation += Engine.DeltaTime;
         rotation = rotation > (2 * NumberUtils.Pi).ToDeg() ? rotation - (2 * NumberUtils.Pi).ToDeg() : rotation;
 
-        aura.DrawJustified(Entity.Position, vec2.One * 0.5f, Color.White * alpha, scale, rotation);
+        Player player = SceneAs<Level>().Tracker.GetEntity<Player>();
+        if(player?.Scene == null)
+        {
+            RemoveSelf();
+            return;
+        }
+
+        aura.DrawJustified(player.Position, vec2.One * 0.5f, Color.White * alpha, scale, rotation);
     }
 }

@@ -41,7 +41,17 @@ public class BulbDashState
             BulbExplosion.LaunchBegin,
             null);
 
-        self.Add(new BulbExploionComponent());
-        self.Add(new BulbAuraComponent());
+        self.Add(new BulbExplosionComponent());
+        GlobalRoutines.GlobalCoroutines.Add(new(TryAddBulbAura()));
+    }
+
+    public static System.Collections.IEnumerator TryAddBulbAura()
+    {
+        while(Engine.Scene is not Level)
+        {
+            yield return null;
+        }
+
+        (Engine.Scene as Level).Add(new BulbAura());
     }
 }
