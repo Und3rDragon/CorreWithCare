@@ -3,4 +3,9 @@
 		<Loop id="idle" path="idle" delay ="0.1"/>
 		<Anim id="collect" path="idle" delay="0.025" frames ="0-11,0-11,0-11,0-11,0-11"/>
 	</corre_CollectibleCoin>
+
+	<SparkyHelper_BulbRefill path="SparkyHelper/BulbRefill/" start="idle">
+		<Loop id="idle" path="idle" delay="0.1" />
+		<Anim id="flash" path="flash" delay="0.05" />
+	</SparkyHelper_BulbRefill>
 </Sprites>

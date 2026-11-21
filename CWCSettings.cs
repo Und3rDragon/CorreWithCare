@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Xna.Framework.Input;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -25,4 +26,11 @@ public class CWCSettings : EverestModuleSettings
     /// </summary>
     [SettingRange(-1000, 1000, true)]
     public int CorreCoinRowHeight { get; set; } = 64;
+
+    /// <summary>
+    /// 触发爆炸的按键，默认对应原版「抓」键。
+    /// </summary>
+    [SettingName("SparkyHelper_Options_BulbAction")]
+    [DefaultButtonBinding(Buttons.RightTrigger, Keys.Z)]
+    public ButtonBinding BulbAction { get; set; }
 }
