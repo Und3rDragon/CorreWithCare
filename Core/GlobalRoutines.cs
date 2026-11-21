@@ -38,5 +38,6 @@ public class GlobalRoutines
         {
             GlobalCoroutines.Remove(r);
         }
+        ToBeRemoved.Clear();
     }
 }
