@@ -112,3 +112,41 @@ entities.SparkyHelper/BulbRefillWall.attributes.description.waveFrequency=Freque
 entities.SparkyHelper/BulbRefillWall.attributes.description.waveRadius=Amplitude of the floating animation, in pixels
 entities.SparkyHelper/BulbRefillWall.attributes.description.waveMode=Motion of the floating animation\n"None" keeps the sprite still\n"Clockwise" and "CounterClockwise" make the sprite circle around the entity
 entities.SparkyHelper/BulbRefillWall.attributes.description.depth=Rendering depth
+
+## Entity Pinner Extended
+
+entities.CorreWithCare/EntityPinnerExtended.placements.name.normal=Entity Pinner Extended
+
+# Entity Pinner Extended
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.adjustX=Offset X
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.adjustX=Horizontal offset of the point that targets are pinned to, in pixels
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.adjustY=Offset Y
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.adjustY=Vertical offset of the point that targets are pinned to, in pixels
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.depth=Depth
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.depth=Rendering depth of the entity
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.attractSpeed=Attract Speed
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.attractSpeed=Speed at which targets are pulled to the pin point, in pixels per second
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.limits=Limits
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.limits=Maximum number of pinned entities; when the count reaches it no new target is pinned until a slot frees up. -1 means unlimited
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.types=Types
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.types=Comma separated entity type names this pinner attracts, either short class names or full names
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.spriteXMLID=Sprite
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.spriteXMLID=Sprite id used for the entity visuals, leave empty to hide it
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.naiveMove=Naive Move
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.naiveMove=Move targets by setting their position directly instead of moving them with collision
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.entityCounterName=Entity Counter Name
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.entityCounterName=When set, writes per entity pin counters named Corre_Pinner_(name)_(entity id)_All and one counter per attached type
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.roomCounterName=Room Counter Name
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.roomCounterName=When set, writes room wide pin counters shared by every pinner with the same name, named Corre_Pinner_(name)_All and one counter per attached type
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.collider=Add a node by pressing 'N' to create a Circle collider\nAdd another node again to create a custom Rectangle hitbox
