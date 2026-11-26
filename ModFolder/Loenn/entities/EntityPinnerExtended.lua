@@ -90,7 +90,7 @@ end
 
 --- 节点标记：4×4 白色实心方块
 local function nodeMarker(node)
-    return drawableRectangle.fromRectangle("fill", node.x - 2, node.y - 2, 4, 4, nodeColor)
+    return drawableRectangle.fromRectangle("fill", node.x - 3, node.y - 3, 6, 6, nodeColor)
 end
 
 function entity.sprite(room, entity)
@@ -133,7 +133,7 @@ function entity.selection(room, entity)
     -- 节点：每个 4×4
     local nodeRecs = {}
     for _, node in ipairs(entity.nodes or {}) do
-        table.insert(nodeRecs, utils.rectangle(node.x - 2, node.y - 2, 4, 4))
+        table.insert(nodeRecs, utils.rectangle(node.x - 3, node.y - 3, 6, 6))
     end
 
     return baseRec, nodeRecs
