@@ -201,3 +201,19 @@ entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.customCo
 
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.startHidden=Start Hidden
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.startHidden=Whether the gate stays invisible until the player gets within the trigger distance
+
+# Fake Transition
+
+entities.CorreWithCare/FakeTransition.placements.name.fakeTransition=Fake Transition
+
+entities.CorreWithCare/FakeTransition.attributes.name.up=Up
+entities.CorreWithCare/FakeTransition.attributes.description.up=Draw a ray upwards and treat it as a camera barrier
+
+entities.CorreWithCare/FakeTransition.attributes.name.down=Down
+entities.CorreWithCare/FakeTransition.attributes.description.down=Draw a ray downwards and treat it as a camera barrier
+
+entities.CorreWithCare/FakeTransition.attributes.name.left=Left
+entities.CorreWithCare/FakeTransition.attributes.description.left=Draw a ray to the left and treat it as a camera barrier
+
+entities.CorreWithCare/FakeTransition.attributes.name.right=Right
+entities.CorreWithCare/FakeTransition.attributes.description.right=Draw a ray to the right and treat it as a camera barrier

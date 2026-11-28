@@ -2,35 +2,18 @@
 using System.Collections.Generic;
 using Celeste;
 using Celeste.Mod.Entities;
-using CorreWithCare.Core;
 using CorreWithCare.Utils;
 using Microsoft.Xna.Framework;
 using Monocle;
 
 namespace CorreWithCare.Entities;
 
-/// <summary>
-/// 心门：玩家靠近到指定距离后显形，并按要求的水晶之心 / 草莓 / 金草莓 / 冲刺 / 跳跃数量累积解锁。
-///
-/// condition       — 解锁条件的计数来源
-/// requires        — 解锁所需数量
-/// triggerDistance — 门显形的距离
-/// loadingDistance — 开始累积解锁的检测距离
-/// side            — 检测侧（纵向门为 left / right，横向门为 down / up）
-/// customColor     — 门体填充色
-/// startHidden     — 是否等待玩家靠近后才显形
-///
-/// 纵向门是竖墙，沿房间上下延伸；横向门是横墙，沿房间左右延伸，贴图整体旋转 90° 贴合。
-/// </summary>
 [CustomEntity(
     "CorreWithCare/SampleHeartGate = LoadVertical",
     "CorreWithCare/SampleHeartGateHorizontal = LoadHorizontal"
 )]
 public class SampleHeartGate : Entity
 {
-    /// <summary>
-    /// 解锁条件的计数来源。
-    /// </summary>
     public enum GateCondition
     {
         HeartGem,
@@ -40,25 +23,13 @@ public class SampleHeartGate : Entity
         Jump
     }
 
-    /// <summary>
-    /// 检测玩家所在的侧向。纵向门只用 Left / Right，横向门只用 Down / Up。
-    /// </summary>
     public enum GateSide
     {
-        /// <summary>玩家位于门的左侧。</summary>
         Left,
-
-        /// <summary>玩家位于门的右侧。</summary>
         Right,
-
-        /// <summary>玩家位于门的下侧。</summary>
         Down,
-
-        /// <summary>玩家位于门的上侧。</summary>
         Up
     }
-
-    private string TexturePath = "objects/heartdoor/";
 
     private const float DefaultOpenDistance = 32f;
 
@@ -72,43 +43,31 @@ public class SampleHeartGate : Entity
         return new SampleHeartGate(entityData, offset, true);
     }
 
+    // 配置
     private readonly bool horizontal;
-
     private readonly GateSide side;
-
     private readonly GateCondition condition;
-
     private readonly int requires;
-
     private readonly int size;
-
     private readonly float triggerDistance;
-
     private readonly float loadingDistance;
-
+    private readonly float openDistance;
     private readonly ccolor interiorColor;
-
+    private readonly string texturePath;
     private bool startHidden;
 
-    private readonly float openDistance;
-
-    private readonly MTexture temp = new();
-
-    private readonly Particle[] particles = new Particle[50];
-
-    private readonly List<MTexture> icon;
-
+    // 运行时状态
     private Solid firstSolid;
-
     private Solid secondSolid;
-
     private float offset;
-
     private vec2 mist;
-
     private float heartAlpha = 1f;
-
     private float openPercent;
+
+    // 渲染
+    private readonly List<MTexture> icon;
+    private readonly MTexture temp = new();
+    private readonly Particle[] particles = new Particle[50];
 
     public SampleHeartGate(EntityData data, vec2 offset, bool horizontal)
         : base(data.Position + offset)
@@ -130,26 +89,20 @@ public class SampleHeartGate : Entity
             openDistance = horizontal ? Math.Abs(node.X - X) : Math.Abs(node.Y - Y);
         }
 
-        TexturePath = data.Attr("directory", "objects/heartdoor/").TrimEnd('/') + '/';
+        texturePath = data.Attr("directory", "objects/heartdoor/").TrimEnd('/') + '/';
 
-        icon = GFX.Game.GetAtlasSubtextures(TexturePath + "icon");
+        icon = GFX.Game.GetAtlasSubtextures(texturePath + "icon");
 
         Add(new CustomBloom(RenderBloom));
     }
 
-    /// <summary>
-    /// 已累积的解锁进度。
-    /// </summary>
+    // 已累积的解锁进度
     public float Counter { get; private set; }
 
-    /// <summary>
-    /// 门是否已经打开。
-    /// </summary>
+    // 门是否已经打开
     public bool Opened { get; private set; }
 
-    /// <summary>
-    /// 当前从存档统计中读到的解锁条件数量。
-    /// </summary>
+    // 当前从存档统计中读到的解锁条件数量
     public int Amount
     {
         get
@@ -213,7 +166,7 @@ public class SampleHeartGate : Entity
             solid.EnableAssistModeChecks = false;
         }
 
-        if ((Scene as Level).Session.GetFlag(OpenedFlag))
+        if (level.Session.GetFlag(OpenedFlag))
         {
             Opened = true;
             Visible = true;
@@ -259,6 +212,17 @@ public class SampleHeartGate : Entity
                 Visible = false;
             }
         }
+    }
+
+    public override void Removed(Scene scene)
+    {
+        base.Removed(scene);
+
+        firstSolid?.RemoveSelf();
+        firstSolid = null;
+
+        secondSolid?.RemoveSelf();
+        secondSolid = null;
     }
 
     public override void Update()
@@ -433,7 +397,7 @@ public class SampleHeartGate : Entity
             float firstFrom;
             float secondFrom;
 
-            // 显形前把两块实心块移出视野，位移按房间尺寸取，横向门因此不会带着半截机体滑入
+            // 显形前把两块实心块移到房间外，横向门不会带着半截机体滑入
             float revealDistance = (horizontal ? level.Bounds.Width : level.Bounds.Height) + 60f;
 
             if (horizontal)
@@ -631,6 +595,7 @@ public class SampleHeartGate : Entity
 
         Player player = Scene.Tracker.GetEntity<Player>();
 
+        // 弹开判定统一按 X 距离，横向门暂时沿用同一规则
         if (player != null && Math.Abs(player.X - X) < 40f)
         {
             player.PointBounce(player.Position + (horizontal ? new vec2(0f, 8f) : new vec2(8f, 0f)));
@@ -680,7 +645,7 @@ public class SampleHeartGate : Entity
     private void DrawMist(Rectangle bounds, vec2 mistPosition)
     {
         Color color = Color.White * 0.6f;
-        MTexture texture = GFX.Game[TexturePath + "mist"];
+        MTexture texture = GFX.Game[texturePath + "mist"];
         int stepX = texture.Width / 2;
         int stepY = texture.Height / 2;
 
@@ -723,8 +688,8 @@ public class SampleHeartGate : Entity
 
     private void DrawEdges(Rectangle bounds, Color color)
     {
-        MTexture edge = GFX.Game[TexturePath + "edge"];
-        MTexture cap = GFX.Game[TexturePath + "top"];
+        MTexture edge = GFX.Game[texturePath + "edge"];
+        MTexture cap = GFX.Game[texturePath + "top"];
         int roll = (int)(offset % 8f);
 
         if (horizontal)
@@ -801,9 +766,7 @@ public class SampleHeartGate : Entity
         return value == "right" ? GateSide.Right : GateSide.Left;
     }
 
-    /// <summary>
-    /// 解锁瞬间扫过门体的一道白线。
-    /// </summary>
+    // 解锁瞬间扫过门体的一道白线
     private class GateWhiteLine : Entity
     {
         private readonly bool horizontal;
