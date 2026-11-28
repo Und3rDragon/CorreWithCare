@@ -12,6 +12,24 @@ local defaultColor = "18668fff"
 -- 切割面标记线的颜色
 local cutColor = { 1, 1, 1, 0.7 }
 
+-- 张开后两块实心块边缘的标记线颜色
+local openColor = { 1, 0, 0, 0.85 }
+
+-- 张开距离：与 C# 侧一致，默认 32，放了节点时取节点到实体的轴向距离
+local gateOpenDistance = function(entity, horizontal)
+    local node = entity.nodes and entity.nodes[1]
+
+    if node == nil then
+        return 32
+    end
+
+    if horizontal then
+        return math.abs((node.x or entity.x or 0) - (entity.x or 0))
+    end
+
+    return math.abs((node.y or entity.y or 0) - (entity.y or 0))
+end
+
 local halfPi = math.pi / 2
 
 -- 取实体的填充色，字段留空时回退默认值；补足 alpha 使六位写法也带完整透明度
@@ -38,7 +56,7 @@ local gateFieldInformation = function(horizontal)
             fieldType = "string",
             allowEmpty = false,
             editable = false,
-            options = { "heartGem", "strawberry", "goldenStrawberry", "dash", "jump" }
+            options = { "heartGem", "strawberry", "goldenStrawberry", "dash", "jump", "counter" }
         },
         requires = {
             fieldType = "integer",
@@ -79,7 +97,8 @@ local gateFieldOrder = function(horizontal)
         "loadingDistance",
         "side",
         "customColor",
-        "startHidden"
+        "startHidden",
+        "accelerate"
     }
 end
 
@@ -126,6 +145,11 @@ local verticalSprite = function(room, entity)
 
     -- 切割面：两块实心块的交界，横向一条线贯穿门厚
     table.insert(sprites, drawableLine.fromPoints({ x, y, x + width, y }, cutColor, 1))
+
+    -- 张开后的上下边缘
+    local openDistance = gateOpenDistance(entity, false)
+    table.insert(sprites, drawableLine.fromPoints({ x, y - openDistance, x + width, y - openDistance }, openColor, 1))
+    table.insert(sprites, drawableLine.fromPoints({ x, y + openDistance, x + width, y + openDistance }, openColor, 1))
 
     return sprites
 end
@@ -175,6 +199,11 @@ local horizontalSprite = function(room, entity)
 
     -- 切割面：两块实心块的交界，纵向一条线贯穿门厚
     table.insert(sprites, drawableLine.fromPoints({ x0, y, x0, y + height }, cutColor, 1))
+
+    -- 张开后的左右边缘
+    local openDistance = gateOpenDistance(entity, true)
+    table.insert(sprites, drawableLine.fromPoints({ x0 - openDistance, y, x0 - openDistance, y + height }, openColor, 1))
+    table.insert(sprites, drawableLine.fromPoints({ x0 + openDistance, y, x0 + openDistance, y + height }, openColor, 1))
 
     return sprites
 end
@@ -232,6 +261,7 @@ local gate = {
             customColor = defaultColor,
             startHidden = true,
             directory = "objects/heartdoor/",
+            accelerate = false,
         }
     },
     sprite = verticalSprite,
@@ -258,6 +288,7 @@ local horizontalGate = {
             customColor = defaultColor,
             startHidden = true,
             directory = "objects/heartdoor/",
+            accelerate = false,
         }
     },
     sprite = horizontalSprite,

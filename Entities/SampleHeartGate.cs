@@ -20,7 +20,8 @@ public class SampleHeartGate : Entity
         Strawberry,
         GoldenStrawberry,
         Dash,
-        Jump
+        Jump,
+        Counter
     }
 
     public enum GateSide
@@ -54,6 +55,8 @@ public class SampleHeartGate : Entity
     private readonly float openDistance;
     private readonly ccolor interiorColor;
     private readonly string texturePath;
+    private readonly bool accelerate;
+    private readonly int entityID;
     private bool startHidden;
 
     // 运行时状态
@@ -82,6 +85,8 @@ public class SampleHeartGate : Entity
         loadingDistance = data.Float("loadingDistance", 80f);
         interiorColor = data.PackColor("customColor", "18668f");
         startHidden = data.Bool("startHidden", true);
+        accelerate = data.Bool("accelerate", false);
+        entityID = data.ID;
 
         openDistance = DefaultOpenDistance;
         if (data.FirstNodeNullable(offset) is vec2 node)
@@ -118,12 +123,15 @@ public class SampleHeartGate : Entity
                 GateCondition.GoldenStrawberry => SaveData.Instance.LevelSetStats.TotalGoldenStrawberries,
                 GateCondition.Dash => SaveData.Instance.TotalDashes,
                 GateCondition.Jump => SaveData.Instance.TotalJumps,
+                GateCondition.Counter => SceneAs<Level>()?.Session.GetCounter(CounterName) ?? 0,
                 _ => SaveData.Instance.TotalHeartGems
             };
         }
     }
 
     private string OpenedFlag => $"opened_sample_heart_gate_{condition}_{requires}";
+
+    private string CounterName => $"Corre_HeartGate_{entityID}";
 
     private float openAmount => openPercent * openDistance;
 
@@ -278,7 +286,7 @@ public class SampleHeartGate : Entity
             }
         }
 
-        if (!(heartAlpha > 0f))
+        if (condition == GateCondition.Counter || !(heartAlpha > 0f))
         {
             return;
         }
@@ -460,42 +468,67 @@ public class SampleHeartGate : Entity
             yield return 0.6f;
         }
 
-        while (!Opened && Counter < requires)
+        if (condition == GateCondition.Counter)
         {
-            Player player = Scene.Tracker.GetEntity<Player>();
-
-            if (player != null && IsInsideLoadingRange(player))
+            // Counter 模式不显示收集物图标，计数器达标即直接进入解锁
+            while (!Opened)
             {
-                if (Counter == 0f && Amount > 0)
+                if (Amount >= requires)
                 {
-                    Audio.Play("event:/game/09_core/frontdoor_heartfill", Position);
+                    break;
                 }
 
-                if (Amount < requires)
+                yield return null;
+            }
+
+            Counter = requires;
+        }
+        else
+        {
+            // 加速模式下图标不再逐颗等待，按 5 秒总时长均匀推进
+            bool fastFill = accelerate && requires > 50;
+            float fillRate = fastFill ? requires / 5f : requires * 0.8f;
+
+            while (!Opened && Counter < requires)
+            {
+                Player player = Scene.Tracker.GetEntity<Player>();
+
+                if (player != null && IsInsideLoadingRange(player))
                 {
-                    level.Session.SetFlag("granny_door");
-                }
-
-                int before = (int)Counter;
-                int target = Math.Min(Amount, requires);
-                Counter = Calc.Approach(Counter, target, Engine.DeltaTime * requires * 0.8f);
-
-                if (before != (int)Counter)
-                {
-                    yield return 0.1f;
-
-                    if (Counter < target)
+                    if (Counter == 0f && Amount > 0)
                     {
                         Audio.Play("event:/game/09_core/frontdoor_heartfill", Position);
                     }
-                }
-            }
-            else
-            {
-                Counter = Calc.Approach(Counter, 0f, Engine.DeltaTime * requires * 4f);
-            }
 
-            yield return null;
+                    if (Amount < requires)
+                    {
+                        level.Session.SetFlag("granny_door");
+                    }
+
+                    int before = (int)Counter;
+                    int target = Math.Min(Amount, requires);
+                    Counter = Calc.Approach(Counter, target, Engine.DeltaTime * fillRate);
+
+                    if (before != (int)Counter)
+                    {
+                        if (!fastFill)
+                        {
+                            yield return 0.1f;
+                        }
+
+                        if (Counter < target)
+                        {
+                            Audio.Play("event:/game/09_core/frontdoor_heartfill", Position);
+                        }
+                    }
+                }
+                else
+                {
+                    Counter = Calc.Approach(Counter, 0f, Engine.DeltaTime * requires * 4f);
+                }
+
+                yield return null;
+            }
         }
 
         yield return 0.5f;
@@ -752,6 +785,7 @@ public class SampleHeartGate : Entity
             "goldenStrawberry" => GateCondition.GoldenStrawberry,
             "dash" => GateCondition.Dash,
             "jump" => GateCondition.Jump,
+            "counter" => GateCondition.Counter,
             _ => GateCondition.HeartGem
         };
     }

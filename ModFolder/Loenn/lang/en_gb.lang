@@ -159,7 +159,7 @@ entities.CorreWithCare/SampleHeartGateHorizontal.placements.name.horizontal=Samp
 # Sample Heart Gate
 
 entities.CorreWithCare/SampleHeartGate.attributes.name.condition=Condition
-entities.CorreWithCare/SampleHeartGate.attributes.description.condition=Save file statistic used to unlock the gate: heartGem, strawberry, goldenStrawberry, dash or jump
+entities.CorreWithCare/SampleHeartGate.attributes.description.condition=Unlock requirement: heartGem, strawberry, goldenStrawberry, dash, jump, or counter \n(session counter named Corre_HeartGate_(entity id))
 
 entities.CorreWithCare/SampleHeartGate.attributes.name.requires=Requires
 entities.CorreWithCare/SampleHeartGate.attributes.description.requires=Amount of the chosen statistic needed to unlock the gate
@@ -179,10 +179,16 @@ entities.CorreWithCare/SampleHeartGate.attributes.description.customColor=Fill c
 entities.CorreWithCare/SampleHeartGate.attributes.name.startHidden=Start Hidden
 entities.CorreWithCare/SampleHeartGate.attributes.description.startHidden=Whether the gate stays invisible until the player gets within the trigger distance
 
+entities.CorreWithCare/SampleHeartGate.attributes.name.accelerate=Accelerate
+entities.CorreWithCare/SampleHeartGate.attributes.description.accelerate=Shorten the collectible loading animation so that counting finishes within 5 seconds when requires is 20 or more
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.directory=Texture Directory
+entities.CorreWithCare/SampleHeartGate.attributes.description.directory=Directory of the heart door textures, must end with a slash
+
 # Sample Heart Gate (Horizontal)
 
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.condition=Condition
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.condition=Save file statistic used to unlock the gate: heartGem, strawberry, goldenStrawberry, dash or jump
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.condition=Unlock requirement: heartGem, strawberry, goldenStrawberry, dash, jump, or counter \n(session counter named Corre_HeartGate_(entity id))
 
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.requires=Requires
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.requires=Amount of the chosen statistic needed to unlock the gate
@@ -201,6 +207,12 @@ entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.customCo
 
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.startHidden=Start Hidden
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.startHidden=Whether the gate stays invisible until the player gets within the trigger distance
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.accelerate=Accelerate
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.accelerate=Shorten the collectible loading animation so that counting finishes within 5 seconds when requires is 20 or more
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.directory=Texture Directory
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.directory=Directory of the heart door textures, must end with a slash
 
 # Fake Transition
 
