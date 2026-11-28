@@ -81,7 +81,12 @@ public static class MapIconScaleHooks
         if (icon == null || !ShouldUnlockIconSize(icon.Area))
             return vanillaFactor;
 
-        IconSizeState state = IconStates.GetOrCreateValue(icon);
+        if (!IconStates.TryGetValue(icon, out IconSizeState state))
+        {
+            state = new IconSizeState { Progress = icon.IsHidden ? 1f : 0f };
+            IconStates.Add(icon, state);
+        }
+
         state.Progress = Calc.Approach(state.Progress, icon.IsHidden ? 1f : 0f, Engine.DeltaTime / CollapseDuration);
 
         if (state.Progress <= 0f)
