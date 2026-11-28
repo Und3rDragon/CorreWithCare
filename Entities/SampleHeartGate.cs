@@ -352,32 +352,47 @@ public class SampleHeartGate : Entity
         ? new Rectangle((int)secondSolid.X, (int)Y, (int)secondSolid.Width, size)
         : new Rectangle((int)secondSolid.X, (int)secondSolid.Y, size, (int)secondSolid.Height);
 
+    // 门的下边与右边，另一边直接用实体位置
+    private float GateRight => X + size;
+
+    private float GateBottom => Y + size;
+
+    // 玩家完全离开门体、且间隔在范围内才算命中
+    private static bool InRange(float interval, float range)
+    {
+        return interval >= 0f && interval < range;
+    }
+
     private bool IsBeyondGate(Player player)
     {
         return side switch
         {
-            GateSide.Left => player.X > X + size,
-            GateSide.Right => player.X < X,
-            GateSide.Down => player.Y < Y,
-            _ => player.Y > Y + size
+            GateSide.Left => player.Left >= GateRight,
+            GateSide.Right => player.Right <= X,
+            GateSide.Down => player.Bottom <= Y,
+            _ => player.Top >= GateBottom
         };
     }
 
     private bool IsInsideTriggerRange(Player player)
     {
-        return horizontal
-            ? Math.Abs(player.Y - Y) < triggerDistance
-            : Math.Abs(player.X - X) < triggerDistance;
+        // 显形按玩家与门边缘的间隔算，两侧任一方向都算
+        if (horizontal)
+        {
+            return InRange(Y - player.Bottom, triggerDistance) || InRange(player.Top - GateBottom, triggerDistance);
+        }
+
+        return InRange(X - player.Right, triggerDistance) || InRange(player.Left - GateRight, triggerDistance);
     }
 
     private bool IsInsideLoadingRange(Player player)
     {
         return side switch
         {
-            GateSide.Left => Math.Abs(player.X - X) < loadingDistance && player.X < X,
-            GateSide.Right => Math.Abs(player.X - X) < loadingDistance && player.X > X + size,
-            GateSide.Down => Math.Abs(player.Y - Y) < loadingDistance && player.Y > Y + size,
-            _ => Math.Abs(player.Y - Y) < loadingDistance && player.Y < Y
+            GateSide.Left => InRange(X - player.Right, loadingDistance),
+            GateSide.Right => InRange(player.Left - GateRight, loadingDistance),
+            GateSide.Down => InRange(player.Top - GateBottom, loadingDistance),
+            _ => InRange(Y - player.Bottom, loadingDistance)
         };
     }
 
