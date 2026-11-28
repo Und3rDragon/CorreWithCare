@@ -150,3 +150,54 @@ entities.CorreWithCare/EntityPinnerExtended.attributes.name.roomCounterName=Room
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.roomCounterName=When set, writes room wide pin counters shared by every pinner with the same name, named Corre_Pinner_(name)_All and one counter per attached type
 
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.collider=Add a node by pressing 'N' to create a Circle collider\nAdd another node again to create a custom Rectangle hitbox
+
+## Sample Heart Gate
+
+entities.CorreWithCare/SampleHeartGate.placements.name.normal=Sample Heart Gate
+entities.CorreWithCare/SampleHeartGateHorizontal.placements.name.horizontal=Sample Heart Gate (Horizontal)
+
+# Sample Heart Gate
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.condition=Condition
+entities.CorreWithCare/SampleHeartGate.attributes.description.condition=Save file statistic used to unlock the gate: heartGem, strawberry, goldenStrawberry, dash or jump
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.requires=Requires
+entities.CorreWithCare/SampleHeartGate.attributes.description.requires=Amount of the chosen statistic needed to unlock the gate
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.triggerDistance=Trigger Distance
+entities.CorreWithCare/SampleHeartGate.attributes.description.triggerDistance=Distance at which the gate appears when the player approaches
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.loadingDistance=Loading Distance
+entities.CorreWithCare/SampleHeartGate.attributes.description.loadingDistance=Distance at which the gate starts counting towards its unlock requirement
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.side=Side
+entities.CorreWithCare/SampleHeartGate.attributes.description.side=Side of the gate the player has to be on for counting; vertical gates use left / right, horizontal gates use down / up
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.customColor=Color
+entities.CorreWithCare/SampleHeartGate.attributes.description.customColor=Fill color of the gate body
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.startHidden=Start Hidden
+entities.CorreWithCare/SampleHeartGate.attributes.description.startHidden=Whether the gate stays invisible until the player gets within the trigger distance
+
+# Sample Heart Gate (Horizontal)
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.condition=Condition
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.condition=Save file statistic used to unlock the gate: heartGem, strawberry, goldenStrawberry, dash or jump
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.requires=Requires
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.requires=Amount of the chosen statistic needed to unlock the gate
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.triggerDistance=Trigger Distance
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.triggerDistance=Distance at which the gate appears when the player approaches
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.loadingDistance=Loading Distance
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.loadingDistance=Distance at which the gate starts counting towards its unlock requirement
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.side=Side
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.side=Side of the gate the player has to be on for counting; vertical gates use left / right, horizontal gates use down / up
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.customColor=Color
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.customColor=Fill color of the gate body
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.startHidden=Start Hidden
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.startHidden=Whether the gate stays invisible until the player gets within the trigger distance
