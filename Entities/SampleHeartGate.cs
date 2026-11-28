@@ -8,6 +8,7 @@ using Monocle;
 
 namespace CorreWithCare.Entities;
 
+[exa.Credits("ShroomHelper for reference source codes")]
 [CustomEntity(
     "CorreWithCare/SampleHeartGate = LoadVertical",
     "CorreWithCare/SampleHeartGateHorizontal = LoadHorizontal"

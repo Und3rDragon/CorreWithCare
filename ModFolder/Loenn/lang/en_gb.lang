@@ -229,3 +229,104 @@ entities.CorreWithCare/FakeTransition.attributes.description.left=Draw a ray to 
 
 entities.CorreWithCare/FakeTransition.attributes.name.right=Right
 entities.CorreWithCare/FakeTransition.attributes.description.right=Draw a ray to the right and treat it as a camera barrier
+
+## Sample Dream Move Block
+
+entities.CorreWithCare/SampleDreamMoveBlock.placements.name.default=Sample Dream Move Block
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.direction=Direction
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.direction=Direction the block moves in once a player rides it
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.moveSpeed=Move Speed
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.moveSpeed=Speed of the block while moving
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.canSteer=Can Steer
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.canSteer=Allow the player to steer the block within 45 degrees
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.noCollide=No Collide
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noCollide=Pass through solids instead of crashing into them
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.noCollideSteer=No Collide Steer
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noCollideSteer=Only ignore solid collisions while steering
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.crashTime=Crash Time
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.crashTime=Seconds of pushing against an obstacle before breaking
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.regenTime=Regen Time
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.regenTime=Seconds until the block returns after breaking
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.shakeOnCollision=Shake On Collision
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.shakeOnCollision=Shake the block when it hits an obstacle
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.noDebris=No Debris
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noDebris=Skip spawning debris when the block breaks
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.oneUse=One Use
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.oneUse=Remove the block permanently after it is used
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.speed=Dream Dash Speed
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.speed=Player speed while dashing inside this block; negative makes the block bounce the player back out after entering
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.allowRedirects=Allow Redirects
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.allowRedirects=Allow dashing again inside the block to change direction
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.allowSameDirectionDash=Allow Same Direction Dash
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.allowSameDirectionDash=Requires Allow Redirects; dashing in the current direction boosts speed
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.sameDirectionSpeedMultiplier=Same Direction Speed Multiplier
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.sameDirectionSpeedMultiplier=Speed multiplier for same direction redirects
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.conserveSpeed=Conserve Speed
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.conserveSpeed=Keep the player's speed instead of resetting it to the dash speed
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.activeBackColor=Active Back Color
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.activeBackColor=Fill color while the player has the dream dash
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.disabledBackColor=Disabled Back Color
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.disabledBackColor=Fill color without the dream dash
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.activeLineColor=Active Line Color
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.activeLineColor=Line and particle tint with the dream dash
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.disabledLineColor=Disabled Line Color
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.disabledLineColor=Line and particle tint without the dream dash
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.particlePath=Particle Texture
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.particlePath=Texture used for the inner particles
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.depth=Depth
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.depth=Render depth of the block
+
+# Sample Crumble Block
+
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.mossy=Sample Crumble Block (Mossy)
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.thin=Sample Crumble Block (Thin)
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.dark=Sample Crumble Block (Dark)
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.mosaic=Sample Crumble Block (Mosaic)
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.texture=Texture
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.texture=Appearance of the platform
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.betweenWaitTime=Wait Time Between Nodes
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.betweenWaitTime=Seconds spent blinking before it starts to move to the next node
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.betweenMoveTime=Move Time Between Nodes
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.betweenMoveTime=Seconds needed to travel to the next node
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.respawnDelay=Respawn Delay
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.respawnDelay=Total seconds it stays gone before respawning, counting the wait and the move
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.minCrumbleDurationOnTop=Min Crumble Duration On Top
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.minCrumbleDurationOnTop=Shortest time it takes to crumble after being stepped on
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.maxCrumbleDurationOnTop=Max Crumble Duration On Top
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.maxCrumbleDurationOnTop=Longest time it takes to crumble after being stepped on, if the player keeps standing on it
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.crumbleDurationOnSide=Side Crumble Duration
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.crumbleDurationOnSide=Time it takes to crumble after being climbed
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.oneUse=One Use
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.oneUse=Disappear for good instead of respawning
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.lightBlockingOpacity=Light Blocking Opacity
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.lightBlockingOpacity=Strength of the light the platform blocks while it exists
