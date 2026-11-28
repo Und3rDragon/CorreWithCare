@@ -19,6 +19,57 @@ namespace CorreWithCare.Entities;
 [CustomEntity("CorreWithCare/FakeTransition")]
 public class FakeTransition : BaseEntity
 {
+    public delegate vec2 orig_get_CameraTarget(Player self);
+
+    public static Hook cameraTargetHook;
+
+    [SelectLoad]
+    public static void Load()
+    {
+        cameraTargetHook = new Hook(
+            typeof(Player).GetMethod("get_CameraTarget"),
+            typeof(FakeTransition).GetMethod(nameof(PlayerCameraTarget), BindingFlags.NonPublic | BindingFlags.Static)
+        );
+    }
+
+    [SelectUnload]
+    public static void Unload()
+    {
+        cameraTargetHook?.Dispose();
+        cameraTargetHook = null;
+    }
+
+    public static vec2 PlayerCameraTarget(orig_get_CameraTarget orig, Player self)
+    {
+        vec2 target = orig(self);
+
+        if (self.Scene is not Level level)
+        {
+            return target;
+        }
+
+        List<Entity> entities = level.Tracker.GetEntities<FakeTransition>();
+
+        for (int i = 0; i < entities.Count; i++)
+        {
+            (entities[i] as FakeTransition)?.ClampCamera(self, level, ref target);
+        }
+
+        Rectangle bounds = level.Bounds;
+
+        if (bounds.Width >= cons.GameWidth)
+        {
+            target.X = Calc.Clamp(target.X, bounds.Left, bounds.Right - cons.GameWidth);
+        }
+
+        if (bounds.Height >= cons.GameHeight)
+        {
+            target.Y = Calc.Clamp(target.Y, bounds.Top, bounds.Bottom - cons.GameHeight);
+        }
+
+        return target;
+    }
+
     private const float Padding = 4f;
 
     /// <summary>
@@ -247,56 +298,5 @@ public class FakeTransition : BaseEntity
                     : Math.Max(target.Y, barrier.At);
             }
         }
-    }
-
-    private delegate vec2 orig_get_CameraTarget(Player self);
-
-    private static Hook cameraTargetHook;
-
-    [SelectLoad]
-    private static void Load()
-    {
-        cameraTargetHook = new Hook(
-            typeof(Player).GetMethod("get_CameraTarget"),
-            typeof(FakeTransition).GetMethod(nameof(PlayerCameraTarget), BindingFlags.NonPublic | BindingFlags.Static)
-        );
-    }
-
-    [SelectUnload]
-    private static void Unload()
-    {
-        cameraTargetHook?.Dispose();
-        cameraTargetHook = null;
-    }
-
-    private static vec2 PlayerCameraTarget(orig_get_CameraTarget orig, Player self)
-    {
-        vec2 target = orig(self);
-
-        if (self.Scene is not Level level)
-        {
-            return target;
-        }
-
-        List<Entity> entities = level.Tracker.GetEntities<FakeTransition>();
-
-        for (int i = 0; i < entities.Count; i++)
-        {
-            (entities[i] as FakeTransition)?.ClampCamera(self, level, ref target);
-        }
-
-        Rectangle bounds = level.Bounds;
-
-        if (bounds.Width >= cons.GameWidth)
-        {
-            target.X = Calc.Clamp(target.X, bounds.Left, bounds.Right - cons.GameWidth);
-        }
-
-        if (bounds.Height >= cons.GameHeight)
-        {
-            target.Y = Calc.Clamp(target.Y, bounds.Top, bounds.Bottom - cons.GameHeight);
-        }
-
-        return target;
     }
 }

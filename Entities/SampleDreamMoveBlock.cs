@@ -11,9 +11,6 @@ using static CorreWithCare.Core.ExtendedAttributes;
 
 namespace CorreWithCare.Entities;
 
-/// <summary>
-/// 梦境移动块：玩家踩上去后朝指定方向移动的梦境块，撞到障碍会碎裂，一段时间后回到原位重生。
-/// </summary>
 [exa.Credits("JaThePlayer for FrostHelper source codes" +
     "CommunalHelper Team for Communal Helper source codes")]
 [TrackedAs(typeof(DreamBlock))]
@@ -21,6 +18,71 @@ namespace CorreWithCare.Entities;
 [CustomEntity("CorreWithCare/SampleDreamMoveBlock")]
 public class SampleDreamMoveBlock : DreamBlock
 {
+    [SelectLoad]
+    public static void Load()
+    {
+        On.Celeste.Player.DreamDashBegin += PlayerDreamDashBegin;
+        On.Celeste.Player.DreamDashUpdate += PlayerDreamDashUpdate;
+        On.Celeste.Player.DreamDashEnd += PlayerDreamDashEnd;
+        On.Celeste.DreamBlock.OneUseDestroy += DreamBlockOneUseDestroy;
+    }
+
+    [SelectUnload]
+    public static void Unload()
+    {
+        On.Celeste.Player.DreamDashBegin -= PlayerDreamDashBegin;
+        On.Celeste.Player.DreamDashUpdate -= PlayerDreamDashUpdate;
+        On.Celeste.Player.DreamDashEnd -= PlayerDreamDashEnd;
+        On.Celeste.DreamBlock.OneUseDestroy -= DreamBlockOneUseDestroy;
+    }
+
+    public static void PlayerDreamDashEnd(On.Celeste.Player.orig_DreamDashEnd orig, Player self)
+    {
+        DashState dashState = GetDashState(self);
+        dashState.AppliedSpeed = 0f;
+        dashState.Bounced = false;
+        dashState.InsideFrames = 0;
+        orig(self);
+    }
+
+    public static void PlayerDreamDashBegin(On.Celeste.Player.orig_DreamDashBegin orig, Player player)
+    {
+        vec2 previousSpeed = player.Speed;
+        orig(player);
+
+        if (player.dreamBlock is not SampleDreamMoveBlock block)
+        {
+            return;
+        }
+
+        player.Speed = block.conserveSpeed
+            ? previousSpeed * Math.Sign(block.dashSpeed)
+            : player.DashDir * Math.Abs(block.dashSpeed);
+
+        DashState dashState = GetDashState(player);
+        dashState.AppliedSpeed = block.dashSpeed;
+        dashState.Bounced = false;
+        dashState.InsideFrames = 0;
+    }
+
+    public static int PlayerDreamDashUpdate(On.Celeste.Player.orig_DreamDashUpdate orig, Player self)
+    {
+        SampleDreamMoveBlock block = self.dreamBlock as SampleDreamMoveBlock ?? self.CollideFirst<SampleDreamMoveBlock>();
+        block?.OnDreamDash(self);
+        return orig(self);
+    }
+
+    public static void DreamBlockOneUseDestroy(On.Celeste.DreamBlock.orig_OneUseDestroy orig, DreamBlock self)
+    {
+        if (self is SampleDreamMoveBlock { Collidable: true, shattering: false } block)
+        {
+            block.Shatter();
+            return;
+        }
+
+        orig(self);
+    }
+
     private enum MovementState
     {
         Idling,
@@ -182,19 +244,10 @@ public class SampleDreamMoveBlock : DreamBlock
 
     private bool IsNoCollide => noCollide || noCollideSteer;
 
-    /// <summary>
-    /// 是否允许被外部重定向；可转向的方块自己控制方向，不参与重定向
-    /// </summary>
     public bool IsRedirectable => !canSteer;
 
-    /// <summary>
-    /// 方块是否正在移动
-    /// </summary>
     public bool IsMoving => state == MovementState.Moving;
 
-    /// <summary>
-    /// 重定向：改成指定角度与方向，并把目标速度换成 newTargetSpeed
-    /// </summary>
     public void Redirect(float newAngle, MoveBlock.Directions newDirection, float newTargetSpeed)
     {
         if (!IsRedirectable)
@@ -208,25 +261,16 @@ public class SampleDreamMoveBlock : DreamBlock
         targetSpeed = newTargetSpeed;
     }
 
-    /// <summary>
-    /// 暂停移动，方块会平滑减速停下
-    /// </summary>
     public void PauseMoving()
     {
         targetSpeed = 0f;
     }
 
-    /// <summary>
-    /// 恢复移动
-    /// </summary>
     public void ResumeMoving()
     {
         targetSpeed = moveSpeed;
     }
 
-    /// <summary>
-    /// 让方块在当前帧之后开始碎裂
-    /// </summary>
     public void RequestBreak()
     {
         breakRequested = true;
@@ -328,7 +372,7 @@ public class SampleDreamMoveBlock : DreamBlock
             return;
         }
 
-        // 绘制期间按 Platform.Shake 位移，激活与撞墙的抖动靠它
+        // bugfix: 绘制期间按 Platform.Shake 位移，激活与撞墙的抖动靠它
         vec2 renderPosition = Position;
         Position += Shake;
 
@@ -338,76 +382,71 @@ public class SampleDreamMoveBlock : DreamBlock
         Color previousActiveLine = activeLineColor;
         Color previousDisabledLine = disabledLineColor;
 
-        try
+        activeBackColor = activeBack;
+        disabledBackColor = disabledBack;
+        activeLineColor = activeLine;
+        disabledLineColor = disabledLine;
+
+        Draw.Rect(shake.X + X, shake.Y + Y, Width, Height, playerHasDreamDash ? activeBack : disabledBack);
+
+        vec2 cameraPosition = camera.Position;
+
+        for (int i = 0; i < particles.Length; i++)
         {
-            activeBackColor = activeBack;
-            disabledBackColor = disabledBack;
-            activeLineColor = activeLine;
-            disabledLineColor = disabledLine;
+            vec2 position = particles[i].Position + cameraPosition * (0.3f + 0.25f * particles[i].Layer);
+            position = PutInside(position);
 
-            Draw.Rect(shake.X + X, shake.Y + Y, Width, Height, playerHasDreamDash ? activeBack : disabledBack);
-
-            vec2 cameraPosition = camera.Position;
-
-            for (int i = 0; i < particles.Length; i++)
+            if (position.X < X + 2f || position.Y < Y + 2f || position.X >= Right - 2f || position.Y >= Bottom - 2f)
             {
-                vec2 position = particles[i].Position + cameraPosition * (0.3f + 0.25f * particles[i].Layer);
-                position = PutInside(position);
-
-                if (position.X < X + 2f || position.Y < Y + 2f || position.X >= Right - 2f || position.Y >= Bottom - 2f)
-                {
-                    continue;
-                }
-
-                MTexture texture = particles[i].Layer switch
-                {
-                    0 => particleTextures[3 - (int)((particles[i].TimeOffset * 4f + animTimer) % 4f)],
-                    1 => particleTextures[1 + (int)((particles[i].TimeOffset * 2f + animTimer) % 2f)],
-                    _ => particleTextures[2]
-                };
-
-                texture.DrawCentered(position + shake, particles[i].Color);
+                continue;
             }
 
-            if (whiteFill > 0f)
+            MTexture texture = particles[i].Layer switch
             {
-                Draw.Rect(X + shake.X, Y + shake.Y, Width, Height * whiteHeight, Color.White * whiteFill);
-            }
+                0 => particleTextures[3 - (int)((particles[i].TimeOffset * 4f + animTimer) % 4f)],
+                1 => particleTextures[1 + (int)((particles[i].TimeOffset * 2f + animTimer) % 2f)],
+                _ => particleTextures[2]
+            };
 
-            if (topWobble)
-            {
-                WobbleLine(shake + new vec2(X, Y), shake + new vec2(X + Width, Y), 0f);
-            }
-
-            if (rightWobble)
-            {
-                WobbleLine(shake + new vec2(X + Width, Y), shake + new vec2(X + Width, Y + Height), 0.7f);
-            }
-
-            if (bottomWobble)
-            {
-                WobbleLine(shake + new vec2(X + Width, Y + Height), shake + new vec2(X, Y + Height), 1.5f);
-            }
-
-            if (leftWobble)
-            {
-                WobbleLine(shake + new vec2(X, Y + Height), shake + new vec2(X, Y), 2.5f);
-            }
-
-            Color cornerColor = playerHasDreamDash ? activeLine : disabledLine;
-
-            Draw.Rect(shake + new vec2(X, Y), 2f, 2f, cornerColor);
-            Draw.Rect(shake + new vec2(X + Width - 2f, Y), 2f, 2f, cornerColor);
-            Draw.Rect(shake + new vec2(X, Y + Height - 2f), 2f, 2f, cornerColor);
-            Draw.Rect(shake + new vec2(X + Width - 2f, Y + Height - 2f), 2f, 2f, cornerColor);
+            texture.DrawCentered(position + shake, particles[i].Color);
         }
-        finally
+
+        if (whiteFill > 0f)
         {
-            activeBackColor = previousActiveBack;
-            disabledBackColor = previousDisabledBack;
-            activeLineColor = previousActiveLine;
-            disabledLineColor = previousDisabledLine;
+            Draw.Rect(X + shake.X, Y + shake.Y, Width, Height * whiteHeight, Color.White * whiteFill);
         }
+
+        if (topWobble)
+        {
+            WobbleLine(shake + new vec2(X, Y), shake + new vec2(X + Width, Y), 0f);
+        }
+
+        if (rightWobble)
+        {
+            WobbleLine(shake + new vec2(X + Width, Y), shake + new vec2(X + Width, Y + Height), 0.7f);
+        }
+
+        if (bottomWobble)
+        {
+            WobbleLine(shake + new vec2(X + Width, Y + Height), shake + new vec2(X, Y + Height), 1.5f);
+        }
+
+        if (leftWobble)
+        {
+            WobbleLine(shake + new vec2(X, Y + Height), shake + new vec2(X, Y), 2.5f);
+        }
+
+        Color cornerColor = playerHasDreamDash ? activeLine : disabledLine;
+
+        Draw.Rect(shake + new vec2(X, Y), 2f, 2f, cornerColor);
+        Draw.Rect(shake + new vec2(X + Width - 2f, Y), 2f, 2f, cornerColor);
+        Draw.Rect(shake + new vec2(X, Y + Height - 2f), 2f, 2f, cornerColor);
+        Draw.Rect(shake + new vec2(X + Width - 2f, Y + Height - 2f), 2f, 2f, cornerColor);
+
+        activeBackColor = previousActiveBack;
+        disabledBackColor = previousDisabledBack;
+        activeLineColor = previousActiveLine;
+        disabledLineColor = previousDisabledLine;
 
         Color lineColor = playerHasDreamDash ? activeLine : disabledLine;
 
@@ -1041,9 +1080,6 @@ public class SampleDreamMoveBlock : DreamBlock
         Input.CrouchDash.ConsumePress();
     }
 
-    /// <summary>
-    /// 一次性块：碎成梦境粒子后移除
-    /// </summary>
     private void Shatter()
     {
         if (shattering)
@@ -1092,76 +1128,5 @@ public class SampleDreamMoveBlock : DreamBlock
     {
         yield return 0.3f;
         RemoveSelf();
-    }
-
-    [SelectLoad]
-    private static void Load()
-    {
-        On.Celeste.Player.DreamDashBegin += PlayerDreamDashBegin;
-        On.Celeste.Player.DreamDashUpdate += PlayerDreamDashUpdate;
-        On.Celeste.Player.DreamDashEnd += PlayerDreamDashEnd;
-        On.Celeste.DreamBlock.OneUseDestroy += DreamBlockOneUseDestroy;
-    }
-
-    [SelectUnload]
-    private static void Unload()
-    {
-        On.Celeste.Player.DreamDashBegin -= PlayerDreamDashBegin;
-        On.Celeste.Player.DreamDashUpdate -= PlayerDreamDashUpdate;
-        On.Celeste.Player.DreamDashEnd -= PlayerDreamDashEnd;
-        On.Celeste.DreamBlock.OneUseDestroy -= DreamBlockOneUseDestroy;
-    }
-
-    private static void PlayerDreamDashEnd(On.Celeste.Player.orig_DreamDashEnd orig, Player self)
-    {
-        DashState dashState = GetDashState(self);
-        dashState.AppliedSpeed = 0f;
-        dashState.Bounced = false;
-        dashState.InsideFrames = 0;
-        orig(self);
-    }
-
-    /// <summary>
-    /// 进块时套用本块的冲刺速度；保留速度时沿用进块前的速度
-    /// </summary>
-    private static void PlayerDreamDashBegin(On.Celeste.Player.orig_DreamDashBegin orig, Player player)
-    {
-        vec2 previousSpeed = player.Speed;
-        orig(player);
-
-        if (player.dreamBlock is not SampleDreamMoveBlock block)
-        {
-            return;
-        }
-
-        player.Speed = block.conserveSpeed
-            ? previousSpeed * Math.Sign(block.dashSpeed)
-            : player.DashDir * Math.Abs(block.dashSpeed);
-
-        DashState dashState = GetDashState(player);
-        dashState.AppliedSpeed = block.dashSpeed;
-        dashState.Bounced = false;
-        dashState.InsideFrames = 0;
-    }
-
-    private static int PlayerDreamDashUpdate(On.Celeste.Player.orig_DreamDashUpdate orig, Player self)
-    {
-        SampleDreamMoveBlock block = self.dreamBlock as SampleDreamMoveBlock ?? self.CollideFirst<SampleDreamMoveBlock>();
-        block?.OnDreamDash(self);
-        return orig(self);
-    }
-
-    /// <summary>
-    /// 一次性块被玩家离开时改为碎裂，而不是原版那样直接消失
-    /// </summary>
-    private static void DreamBlockOneUseDestroy(On.Celeste.DreamBlock.orig_OneUseDestroy orig, DreamBlock self)
-    {
-        if (self is SampleDreamMoveBlock { Collidable: true, shattering: false } block)
-        {
-            block.Shatter();
-            return;
-        }
-
-        orig(self);
     }
 }

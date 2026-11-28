@@ -5,24 +5,11 @@ using MonoMod.Utils;
 
 namespace CorreWithCare.Entities;
 
+[exa.Credits("lucky_boy for LuckyHelper source codes")]
 [CustomEntity("CorreWithCare/EntityPinnerExtended")]
 public class EntityPinnerExtended : BaseEntity
 {
-    /// <summary>
-    /// 未给定节点时使用的检测区半径。
-    /// </summary>
     private const float DefaultRadius = 8f;
-
-    /// <summary>
-    /// 动画状态。
-    /// </summary>
-    private enum Mode
-    {
-        Idle,
-        Appear,
-        Flash,
-        Disappear
-    }
 
     private readonly HashSet<string> types;
     private readonly int attractSpeed;
@@ -37,21 +24,13 @@ public class EntityPinnerExtended : BaseEntity
     private readonly int entityID;
     private readonly int limits;
 
-    /// <summary>
-    /// 本帧吸附的实体统计：完整类名 → 数量。
-    /// </summary>
     private readonly Dictionary<string, int> counts = new();
     private readonly Dictionary<string, int> lastCounts = new();
     private readonly Dictionary<string, int> roomCounts = new();
     private readonly Dictionary<string, int> lastRoomCounts = new();
 
-    /// <summary>
-    /// 本帧与上一帧被吸住的实体，用来在达到上限时保持已吸住的、拒绝新的。
-    /// </summary>
     private readonly List<Entity> attached = new();
     private readonly List<Entity> previousAttached = new();
-
-    private Mode mode = Mode.Idle;
 
     public EntityPinnerExtended(EntityData data, vec2 offset)
         : base(data, offset)
@@ -71,7 +50,6 @@ public class EntityPinnerExtended : BaseEntity
 
         types = ParseTypes(data.Attr("types", "TheoCrystal"));
 
-        // Nodes[0] 为放置点本身，之后才是编辑器里添加的节点
         if (Nodes.Length >= 3)
         {
             vec2 cornerA = Nodes[1];
@@ -115,22 +93,15 @@ public class EntityPinnerExtended : BaseEntity
 
         if (attached)
         {
-            if (mode == Mode.Idle)
-            {
-                mode = Mode.Appear;
+            if (sprite.CurrentAnimationID == "idle")
                 sprite.Play("appear");
-            }
         }
-        else if (mode == Mode.Appear || mode == Mode.Flash)
+        else if (sprite.CurrentAnimationID == "appear" || sprite.CurrentAnimationID == "flash")
         {
-            mode = Mode.Disappear;
             sprite.Play("disappear");
         }
     }
 
-    /// <summary>
-    /// 处理吸附并按实体类型统计数量，返回本帧是否有目标被吸住。
-    /// </summary>
     private bool PinTargets()
     {
         counts.Clear();
@@ -169,9 +140,6 @@ public class EntityPinnerExtended : BaseEntity
         return counts.Count > 0;
     }
 
-    /// <summary>
-    /// 按实体写入本实体的吸附计数。
-    /// </summary>
     private void UpdateCounters()
     {
         if (!entityCounterName.HasValidContent())
@@ -180,9 +148,6 @@ public class EntityPinnerExtended : BaseEntity
         ApplyCounters($"Corre_Pinner_{entityCounterName}_{entityID}", counts, lastCounts);
     }
 
-    /// <summary>
-    /// 汇总房间内同名吸附器的吸附数量并写入计数。
-    /// </summary>
     private void UpdateRoomCounters()
     {
         if (!roomCounterName.HasValidContent())
@@ -204,9 +169,6 @@ public class EntityPinnerExtended : BaseEntity
         ApplyCounters($"Corre_Pinner_{roomCounterName}", roomCounts, lastRoomCounts);
     }
 
-    /// <summary>
-    /// 按前缀写入总数与每类数量，并把上一帧有、这一帧没有的计数清零。
-    /// </summary>
     private static void ApplyCounters(string prefix, Dictionary<string, int> current, Dictionary<string, int> last)
     {
         int total = 0;
@@ -232,34 +194,19 @@ public class EntityPinnerExtended : BaseEntity
         }
     }
 
-    /// <summary>
-    /// 把完整类名转成计数名可用的形式，点号替换为下划线。
-    /// </summary>
     private static string NormalizeTypeName(string typeName)
     {
         return typeName.Replace('.', '_');
     }
 
-    /// <summary>
-    /// 动画播放完毕后推进状态：出现完成进入常驻循环，收起完成回到待机。
-    /// </summary>
     private void OnAnimationFinish(string animation)
     {
-        if (mode == Mode.Appear && animation == "appear")
-        {
-            mode = Mode.Flash;
+        if (animation == "appear")
             sprite.Play("flash");
-        }
-        else if (mode == Mode.Disappear && animation == "disappear")
-        {
-            mode = Mode.Idle;
+        else if (animation == "disappear")
             sprite.Play("idle");
-        }
     }
 
-    /// <summary>
-    /// 解析实体类型列表，只保留类名部分，允许填写完整名称。
-    /// </summary>
     private static HashSet<string> ParseTypes(string value)
     {
         HashSet<string> result = new HashSet<string>();
@@ -273,9 +220,6 @@ public class EntityPinnerExtended : BaseEntity
         return result;
     }
 
-    /// <summary>
-    /// 按实体类型选取对应的吸附处理器。
-    /// </summary>
     private PinnedEntityHandler GetHandler(Entity entity)
     {
         if (entity is Player player)
@@ -310,9 +254,6 @@ public class EntityPinnerExtended : BaseEntity
     }
 }
 
-/// <summary>
-/// 吸附处理器基类：负责按实体的移动方式设置位置。
-/// </summary>
 public abstract class PinnedEntityHandler(Entity entity, bool naiveMove)
 {
     protected Entity entity = entity;
@@ -351,9 +292,6 @@ public abstract class PinnedEntityHandler(Entity entity, bool naiveMove)
     }
 }
 
-/// <summary>
-/// 通用处理器：只移动位置，不额外干预实体自身状态。
-/// </summary>
 public class DummyPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHandler(entity, naiveMove)
 {
     public override void PinnedAction(DynamicData dyn)
@@ -361,9 +299,6 @@ public class DummyPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHan
     }
 }
 
-/// <summary>
-/// 玩家处理器：固定位置并清零速度。
-/// </summary>
 public class PlayerPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHandler(entity, naiveMove)
 {
     public override void PinnedAction(DynamicData dyn)
@@ -372,9 +307,6 @@ public class PlayerPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHa
     }
 }
 
-/// <summary>
-/// 可抓取物处理器：固定位置并清零速度。
-/// </summary>
 public class HoldablePinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHandler(entity, naiveMove)
 {
     public override void PinnedAction(DynamicData dyn)
@@ -383,9 +315,6 @@ public class HoldablePinnedHandler(Entity entity, bool naiveMove) : PinnedEntity
     }
 }
 
-/// <summary>
-/// 搜寻者处理器：固定位置并清零速度。
-/// </summary>
 public class SeekerPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHandler(entity, naiveMove)
 {
     public override void PinnedAction(DynamicData dyn)
@@ -394,9 +323,6 @@ public class SeekerPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHa
     }
 }
 
-/// <summary>
-/// 河豚处理器：移动锚点而非位置。
-/// </summary>
 public class PufferPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHandler(entity, naiveMove)
 {
     private Puffer Puffer => (Puffer)entity;
@@ -425,9 +351,6 @@ public class PufferPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHa
     }
 }
 
-/// <summary>
-/// 火球处理器：清除轨迹并停下。
-/// </summary>
 public class FireBallPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHandler(entity, naiveMove)
 {
     public override void PinnedAction(DynamicData dyn)
@@ -441,9 +364,6 @@ public class FireBallPinnedHandler(Entity entity, bool naiveMove) : PinnedEntity
     }
 }
 
-/// <summary>
-/// 弹球处理器：移动锚点并移除移动补间。
-/// </summary>
 public class BumperPinnedHandler(Entity entity, bool naiveMove) : PinnedEntityHandler(entity, naiveMove)
 {
     private Bumper Bumper => (Bumper)entity;

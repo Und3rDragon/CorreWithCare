@@ -48,7 +48,6 @@ public class SampleCrumbleBlock : CrumblePlatform
     {
         base.Added(scene);
 
-        // 用带节点移动的流程替换原版流程
         foreach (Component component in this)
         {
             if (component is Coroutine coroutine && coroutine != outlineFader && !falls.Contains(coroutine))
@@ -138,7 +137,7 @@ public class SampleCrumbleBlock : CrumblePlatform
                 yield break;
             }
 
-            // 消失期间：边框闪烁 → 等待 → 移到下一个节点 → 补足剩余时间
+            // 消失
             outlineFader.Replace(BlinkOutline());
 
             for (float time = 0f; time < betweenWaitTime; time += Engine.DeltaTime)
