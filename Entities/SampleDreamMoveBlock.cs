@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Celeste;
 using Celeste.Mod.Entities;
+using CorreWithCare.References;
 using CorreWithCare.Utils;
 using Microsoft.Xna.Framework;
 using Monocle;
@@ -241,6 +242,8 @@ public class SampleDreamMoveBlock : DreamBlock
         Add(new Coroutine(Controller()));
 
         ldm.LoadHook(typeof(SampleDreamMoveBlock));
+
+        RefCommunalHelper.TryAddRedirectable(this);
     }
 
     private bool IsNoCollide => noCollide || noCollideSteer;

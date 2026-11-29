@@ -38,6 +38,11 @@
       <Folder Include="ModFolder\Loenn\wips\triggers\" />
     </ItemGroup>
 
+	<ItemGroup>
+		<!-- CommunalHelper 软依赖：只在装了它的时候挂上它的重定向组件 -->
+		<CelesteModReference Include="CommunalHelper" />
+	</ItemGroup>
+
 	<!--
 	<ItemGroup>
 		<CelesteModReference Include="CommunalHelper" />
