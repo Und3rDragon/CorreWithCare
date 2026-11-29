@@ -7,13 +7,11 @@ namespace CorreWithCare.Core;
 
 /// <summary>
 /// Corre Expression：一门轻量的表达式语言。
-/// <para>运算符：+ - * / （四则）、% 取模、%% 取余、^ 幂、// 浮点除法、
-/// &amp;&amp; 且、|| 或、! 非、== != &gt; &lt; &gt;= &lt;= 比较、= 赋值。</para>
-/// <para>引用：xxx 为 flag，$xxx 为 counter，$$xxx 为 slider。</para>
-/// <para>函数：sin[x] cos[x] tan[x] pow[x,y] log[n,x] ln[x] if[条件,a,b]；常量：pi、e、tao。</para>
-/// <para>整数运算使用 int，带小数的运算统一使用 double；布尔结果按 1 / 0 输出。
-/// 不含 flag / counter / slider 引用且不含赋值的表达式视为静态表达式，构造时求值并写入 Value；
-/// 其余表达式在每次读取时重新求值。</para>
+/// + - * / % %% ^ //
+/// && || ! == != =
+/// xxx: flag，$xxx: counter，$$xxx: slider。</para>
+/// sin[x] cos[x] tan[x] pow[x,y] log[n,x] ln[x] if[条件,a,b]
+/// pi、e、tao
 /// </summary>
 public class CorreExpression
 {
@@ -94,6 +92,26 @@ public class CorreExpression
         }
 
         return root == null ? 0d : root.Eval().AsDouble;
+    }
+
+    public int GetIntValue()
+    {
+        if (Value.HasValue)
+        {
+            return (int)Value.Value;
+        }
+
+        return root == null ? 0 : root.Eval().AsInt;
+    }
+
+    public bool GetBoolValue()
+    {
+        if (Value.HasValue)
+        {
+            return Value.Value != 0d;
+        }
+
+        return root == null ? false : root.Eval().AsBool;
     }
 
     /// <summary>

@@ -14,6 +14,10 @@ entities.CorreWithCare/CollectibleCoin.placements.name.coin=Collectible Coin
 entities.CorreWithCare/CollectibleCoin.placements.name.coin_with_return=Collectible Coin (With Return)
 entities.CorreWithCare/CollectibleCoinMarker.placements.name.marker=Collectible Coin Marker
 
+## Sample Dream Block
+
+entities.CorreWithCare/SampleDreamBlock.placements.name.default=Sample Dream Block
+
 ## Progress Bar
 
 triggers.CorreWithCare/ProgressBarToggle.placements.name.normal=Progress Bar Toggle
@@ -112,3 +116,221 @@ entities.SparkyHelper/BulbRefillWall.attributes.description.waveFrequency=Freque
 entities.SparkyHelper/BulbRefillWall.attributes.description.waveRadius=Amplitude of the floating animation, in pixels
 entities.SparkyHelper/BulbRefillWall.attributes.description.waveMode=Motion of the floating animation\n"None" keeps the sprite still\n"Clockwise" and "CounterClockwise" make the sprite circle around the entity
 entities.SparkyHelper/BulbRefillWall.attributes.description.depth=Rendering depth
+
+## Entity Pinner Extended
+
+entities.CorreWithCare/EntityPinnerExtended.placements.name.normal=Entity Pinner Extended
+
+# Entity Pinner Extended
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.adjustX=Offset X
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.adjustX=Horizontal offset of the point that targets are pinned to, in pixels
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.adjustY=Offset Y
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.adjustY=Vertical offset of the point that targets are pinned to, in pixels
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.depth=Depth
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.depth=Rendering depth of the entity
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.attractSpeed=Attract Speed
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.attractSpeed=Speed at which targets are pulled to the pin point, in pixels per second
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.limits=Limits
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.limits=Maximum number of pinned entities; when the count reaches it no new target is pinned until a slot frees up. -1 means unlimited
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.types=Types
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.types=Comma separated entity type names this pinner attracts, either short class names or full names
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.spriteXMLID=Sprite
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.spriteXMLID=Sprite id used for the entity visuals, leave empty to hide it
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.naiveMove=Naive Move
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.naiveMove=Move targets by setting their position directly instead of moving them with collision
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.entityCounterName=Entity Counter Name
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.entityCounterName=When set, writes per entity pin counters named Corre_Pinner_(name)_(entity id)_All and one counter per attached type
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.name.roomCounterName=Room Counter Name
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.roomCounterName=When set, writes room wide pin counters shared by every pinner with the same name, named Corre_Pinner_(name)_All and one counter per attached type
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.collider=Add a node by pressing 'N' to create a Circle collider\nAdd another node again to create a custom Rectangle hitbox
+
+## Sample Heart Gate
+
+entities.CorreWithCare/SampleHeartGate.placements.name.normal=Sample Heart Gate
+entities.CorreWithCare/SampleHeartGateHorizontal.placements.name.horizontal=Sample Heart Gate (Horizontal)
+
+# Sample Heart Gate
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.condition=Condition
+entities.CorreWithCare/SampleHeartGate.attributes.description.condition=Unlock requirement: heartGem, strawberry, goldenStrawberry, dash, jump, or counter \n(session counter named Corre_HeartGate_(entity id))
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.requires=Requires
+entities.CorreWithCare/SampleHeartGate.attributes.description.requires=Amount of the chosen statistic needed to unlock the gate
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.triggerDistance=Trigger Distance
+entities.CorreWithCare/SampleHeartGate.attributes.description.triggerDistance=Distance at which the gate appears when the player approaches
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.loadingDistance=Loading Distance
+entities.CorreWithCare/SampleHeartGate.attributes.description.loadingDistance=Distance at which the gate starts counting towards its unlock requirement
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.side=Side
+entities.CorreWithCare/SampleHeartGate.attributes.description.side=Side of the gate the player has to be on for counting; vertical gates use left / right, horizontal gates use down / up
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.customColor=Color
+entities.CorreWithCare/SampleHeartGate.attributes.description.customColor=Fill color of the gate body
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.startHidden=Start Hidden
+entities.CorreWithCare/SampleHeartGate.attributes.description.startHidden=Whether the gate stays invisible until the player gets within the trigger distance
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.accelerate=Accelerate
+entities.CorreWithCare/SampleHeartGate.attributes.description.accelerate=Shorten the collectible loading animation so that counting finishes within 5 seconds when requires is 20 or more
+
+entities.CorreWithCare/SampleHeartGate.attributes.name.directory=Texture Directory
+entities.CorreWithCare/SampleHeartGate.attributes.description.directory=Directory of the heart door textures, must end with a slash
+
+# Sample Heart Gate (Horizontal)
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.condition=Condition
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.condition=Unlock requirement: heartGem, strawberry, goldenStrawberry, dash, jump, or counter \n(session counter named Corre_HeartGate_(entity id))
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.requires=Requires
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.requires=Amount of the chosen statistic needed to unlock the gate
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.triggerDistance=Trigger Distance
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.triggerDistance=Distance at which the gate appears when the player approaches
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.loadingDistance=Loading Distance
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.loadingDistance=Distance at which the gate starts counting towards its unlock requirement
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.side=Side
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.side=Side of the gate the player has to be on for counting; vertical gates use left / right, horizontal gates use down / up
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.customColor=Color
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.customColor=Fill color of the gate body
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.startHidden=Start Hidden
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.startHidden=Whether the gate stays invisible until the player gets within the trigger distance
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.accelerate=Accelerate
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.accelerate=Shorten the collectible loading animation so that counting finishes within 5 seconds when requires is 20 or more
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.directory=Texture Directory
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.directory=Directory of the heart door textures, must end with a slash
+
+# Fake Transition
+
+entities.CorreWithCare/FakeTransition.placements.name.fakeTransition=Fake Transition
+
+entities.CorreWithCare/FakeTransition.attributes.name.up=Up
+entities.CorreWithCare/FakeTransition.attributes.description.up=Draw a ray upwards and treat it as a camera barrier
+
+entities.CorreWithCare/FakeTransition.attributes.name.down=Down
+entities.CorreWithCare/FakeTransition.attributes.description.down=Draw a ray downwards and treat it as a camera barrier
+
+entities.CorreWithCare/FakeTransition.attributes.name.left=Left
+entities.CorreWithCare/FakeTransition.attributes.description.left=Draw a ray to the left and treat it as a camera barrier
+
+entities.CorreWithCare/FakeTransition.attributes.name.right=Right
+entities.CorreWithCare/FakeTransition.attributes.description.right=Draw a ray to the right and treat it as a camera barrier
+
+## Sample Dream Move Block
+
+entities.CorreWithCare/SampleDreamMoveBlock.placements.name.default=Sample Dream Move Block
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.direction=Direction
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.direction=Direction the block moves in once a player rides it
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.moveSpeed=Move Speed
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.moveSpeed=Speed of the block while moving
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.canSteer=Can Steer
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.canSteer=Allow the player to steer the block within 45 degrees
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.noCollide=No Collide
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noCollide=Pass through solids instead of crashing into them
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.noCollideSteer=No Collide Steer
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noCollideSteer=Only ignore solid collisions while steering
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.crashTime=Crash Time
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.crashTime=Seconds of pushing against an obstacle before breaking
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.regenTime=Regen Time
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.regenTime=Seconds until the block returns after breaking
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.shakeOnCollision=Shake On Collision
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.shakeOnCollision=Shake the block when it hits an obstacle
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.noDebris=No Debris
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noDebris=Skip spawning debris when the block breaks
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.oneUse=One Use
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.oneUse=Remove the block permanently after it is used
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.speed=Dream Dash Speed
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.speed=Player speed while dashing inside this block; negative makes the block bounce the player back out after entering
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.allowRedirects=Allow Redirects
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.allowRedirects=Allow dashing again inside the block to change direction
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.allowSameDirectionDash=Allow Same Direction Dash
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.allowSameDirectionDash=Requires Allow Redirects; dashing in the current direction boosts speed
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.sameDirectionSpeedMultiplier=Same Direction Speed Multiplier
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.sameDirectionSpeedMultiplier=Speed multiplier for same direction redirects
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.conserveSpeed=Conserve Speed
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.conserveSpeed=Keep the player's speed instead of resetting it to the dash speed
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.activeBackColor=Active Back Color
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.activeBackColor=Fill color while the player has the dream dash
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.disabledBackColor=Disabled Back Color
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.disabledBackColor=Fill color without the dream dash
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.activeLineColor=Active Line Color
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.activeLineColor=Line and particle tint with the dream dash
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.disabledLineColor=Disabled Line Color
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.disabledLineColor=Line and particle tint without the dream dash
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.particlePath=Particle Texture
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.particlePath=Texture used for the inner particles
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.depth=Depth
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.depth=Render depth of the block
+
+# Sample Crumble Block
+
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.mossy=Sample Crumble Block (Mossy)
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.thin=Sample Crumble Block (Thin)
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.dark=Sample Crumble Block (Dark)
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.mosaic=Sample Crumble Block (Mosaic)
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.texture=Texture
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.texture=Appearance of the platform
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.betweenWaitTime=Wait Time Between Nodes
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.betweenWaitTime=Seconds spent blinking before it starts to move to the next node
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.betweenMoveTime=Move Time Between Nodes
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.betweenMoveTime=Seconds needed to travel to the next node
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.respawnDelay=Respawn Delay
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.respawnDelay=Total seconds it stays gone before respawning, counting the wait and the move
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.minCrumbleDurationOnTop=Min Crumble Duration On Top
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.minCrumbleDurationOnTop=Shortest time it takes to crumble after being stepped on
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.maxCrumbleDurationOnTop=Max Crumble Duration On Top
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.maxCrumbleDurationOnTop=Longest time it takes to crumble after being stepped on, if the player keeps standing on it
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.crumbleDurationOnSide=Side Crumble Duration
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.crumbleDurationOnSide=Time it takes to crumble after being climbed
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.oneUse=One Use
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.oneUse=Disappear for good instead of respawning
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.name.lightBlockingOpacity=Light Blocking Opacity
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.lightBlockingOpacity=Strength of the light the platform blocks while it exists
