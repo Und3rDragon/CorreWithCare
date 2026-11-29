@@ -118,6 +118,6 @@ local sampleDreamMoveBlock = {
     end
 }
 
-sampleDreamMoveBlock.associatedMods = { "CommunalHelper", "CorreWithCare" }
+sampleDreamMoveBlock.associatedMods = { "CorreWithCare", "CommunalHelper" }
 
 return sampleDreamMoveBlock

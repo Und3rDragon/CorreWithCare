@@ -16,7 +16,7 @@ local nodeColor = { 1, 1, 1, 1 }
 entity.name = "CorreWithCare/EntityPinnerExtended"
 entity.nodeLimits = { 0, 2 }
 
-entity.associatedMods = { "LuckyHelper", "CorreWithCare" }
+entity.associatedMods = { "CorreWithCare", "LuckyHelper" }
 
 entity.placements = {
     {

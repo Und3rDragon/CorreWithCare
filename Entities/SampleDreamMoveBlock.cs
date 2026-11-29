@@ -55,8 +55,9 @@ public class SampleDreamMoveBlock : DreamBlock
             return;
         }
 
+        // 负速度的「弹回」统一交给 OnDreamDash 的延迟反向处理，进块这一下永远按正方向走
         player.Speed = block.conserveSpeed
-            ? previousSpeed * Math.Sign(block.dashSpeed)
+            ? previousSpeed
             : player.DashDir * Math.Abs(block.dashSpeed);
 
         DashState dashState = GetDashState(player);
