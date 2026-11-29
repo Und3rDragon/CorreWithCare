@@ -159,7 +159,12 @@ public static class DialogCommands
         if (cmd == OnSkip)
             nodes.Add(new CorreRunOnSkipNode(vals));
         else
-            nodes.Add(new CorreTriggerNode(vals, silent, concurrent));
+        {
+            // vals 只有参数，把指令名补回首位
+            List<string> nodeParams = new List<string>(vals.Count + 1) { cmd };
+            nodeParams.AddRange(vals);
+            nodes.Add(new CorreTriggerNode(nodeParams, silent, concurrent));
+        }
     }
 
     // ==================== 事件层：Textbox 构造钩子 ====================
