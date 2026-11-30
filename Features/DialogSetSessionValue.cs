@@ -11,16 +11,18 @@ namespace CorreWithCare.Features;
 ///   {corre_setslider name value}  — Slider 设为 value（小数；填整数同样有效）
 /// 同样支持 & 静默与 ~ 并发修饰符。
 /// </summary>
-public static class DialogValues
+public static class DialogSetSessionValue
 {
     public const string SetCounterCmd = "setcounter";
     public const string SetSliderCmd = "setslider";
+    public const string SetFlagCmd = "setflag";
 
     [Load]
     public static void Load()
     {
         DialogCommands.Register(SetCounterCmd, SetCounter);
         DialogCommands.Register(SetSliderCmd, SetSlider);
+        DialogCommands.Register(SetFlagCmd, SetFlag);
     }
 
     [Unload]
@@ -28,6 +30,7 @@ public static class DialogValues
     {
         DialogCommands.Triggers.Remove(SetCounterCmd);
         DialogCommands.Triggers.Remove(SetSliderCmd);
+        DialogCommands.Triggers.Remove(SetFlagCmd);
     }
 
     private static ien SetCounter(Player player, Level level, List<string> p)
@@ -67,6 +70,26 @@ public static class DialogValues
         }
 
         name.SetSlider(value);
+        yield return null;
+    }
+
+    private static ien SetFlag(Player player, Level level, List<string> p)
+    {
+        string name = DialogCommands.GetStringParam(p, 0);
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            Log.Warn($"[{DialogCommands.Prefix}_{SetFlagCmd}] 缺少名字参数");
+            yield break;
+        }
+
+        string raw = DialogCommands.GetStringParam(p, 1);
+        if (!bool.TryParse(raw, out bool value))
+        {
+            Log.Warn($"[{DialogCommands.Prefix}_{SetFlagCmd}] 数值不合法，按false处理");
+            value = false;
+        }
+
+        name.SetFlag(value);
         yield return null;
     }
 }
