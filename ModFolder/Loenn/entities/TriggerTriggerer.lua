@@ -75,6 +75,11 @@ function controller.sprite(room, entity)
     local iconSprite = drawableSprite.fromTexture("CorreWithCare/LoennIcons/Activator", entity)
 
     table.insert(sprite, iconSprite)
+
+    local text = require("structs.drawable_text").fromText(entity.argument, entity.x - 24, entity.y + 8, 48, 16, nil, 1, {1,1,1,1})
+
+    table.insert(sprite, text)
+
     return sprite
 end
 
