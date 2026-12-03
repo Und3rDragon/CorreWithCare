@@ -334,3 +334,9 @@ entities.CorreWithCare/SampleCrumbleBlock.attributes.description.oneUse=Disappea
 
 entities.CorreWithCare/SampleCrumbleBlock.attributes.name.lightBlockingOpacity=Light Blocking Opacity
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.lightBlockingOpacity=Strength of the light the platform blocks while it exists
+
+# Trigger Triggerer
+
+entities.CorreWithCare/TriggerTriggerer.placements.name.flag=Trigger Triggerer (On Flags)
+entities.CorreWithCare/TriggerTriggerer.placements.name.counter=Trigger Triggerer (On Counter Expression)
+entities.CorreWithCare/TriggerTriggerer.placements.name.slider=Trigger Triggerer (On Slider Expression)
