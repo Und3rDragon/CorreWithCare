@@ -340,3 +340,33 @@ entities.CorreWithCare/SampleCrumbleBlock.attributes.description.lightBlockingOp
 entities.CorreWithCare/TriggerTriggerer.placements.name.flag=Trigger Triggerer (On Flags)
 entities.CorreWithCare/TriggerTriggerer.placements.name.counter=Trigger Triggerer (On Counter Expression)
 entities.CorreWithCare/TriggerTriggerer.placements.name.slider=Trigger Triggerer (On Slider Expression)
+
+# Trigger Trigger
+
+triggers.CorreWithCare/TriggerTrigger.placements.name.flag=Trigger Trigger (On Flags)
+triggers.CorreWithCare/TriggerTrigger.placements.name.counter=Trigger Trigger (On Counter Expression)
+triggers.CorreWithCare/TriggerTrigger.placements.name.slider=Trigger Trigger (On Slider Expression)
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.argument=Condition
+triggers.CorreWithCare/TriggerTrigger.attributes.description.argument=Condition to check, written as a flags list, a counter comparison or a slider comparison
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.triggerCondition=Condition Type
+triggers.CorreWithCare/TriggerTrigger.attributes.description.triggerCondition=Which kind of expression the condition field is parsed as
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.delay=Delay
+triggers.CorreWithCare/TriggerTrigger.attributes.description.delay=Seconds to wait before the linked triggers are activated or deactivated
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.activateOnTransition=Activate On Transition
+triggers.CorreWithCare/TriggerTrigger.attributes.description.activateOnTransition=Works across the whole level instead of only while the player stands inside this trigger
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.matchPosition=Match Position
+triggers.CorreWithCare/TriggerTrigger.attributes.description.matchPosition=Move the linked triggers onto this trigger's area while it is active
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.oneUse=One Use
+triggers.CorreWithCare/TriggerTrigger.attributes.description.oneUse=Remove this trigger once it activates
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.onlyOnEnter=Only On Enter
+triggers.CorreWithCare/TriggerTrigger.attributes.description.onlyOnEnter=Never keep updating the linked triggers after the first activation
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.randomize=Randomize
+triggers.CorreWithCare/TriggerTrigger.attributes.description.randomize=Activate only one randomly picked linked trigger
