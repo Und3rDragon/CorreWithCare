@@ -92,7 +92,7 @@ public class TriggerTriggerer : BaseEntity
         foreach(Trigger t in triggers)
         {
             vec2 p1 = t.TopLeft, p2 = t.BottomRight;
-            if(t.X >= p1.X && t.X <= p2.X && t.Y >= p1.Y && t.Y <= p2.Y)
+            if(Position.X >= p1.X && Position.X <= p2.X && Position.Y >= p1.Y && Position.Y <= p2.Y)
             {
                 t.OnEnter(player);
             }

@@ -340,3 +340,117 @@ entities.CorreWithCare/SampleCrumbleBlock.attributes.description.lightBlockingOp
 entities.CorreWithCare/TriggerTriggerer.placements.name.flag=Trigger Triggerer (On Flags)
 entities.CorreWithCare/TriggerTriggerer.placements.name.counter=Trigger Triggerer (On Counter Expression)
 entities.CorreWithCare/TriggerTriggerer.placements.name.slider=Trigger Triggerer (On Slider Expression)
+
+# Trigger Trigger
+
+triggers.CorreWithCare/TriggerTrigger.placements.name.flag=Trigger Trigger (On Flags)
+triggers.CorreWithCare/TriggerTrigger.placements.name.counter=Trigger Trigger (On Counter Expression)
+triggers.CorreWithCare/TriggerTrigger.placements.name.slider=Trigger Trigger (On Slider Expression)
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.argument=Condition
+triggers.CorreWithCare/TriggerTrigger.attributes.description.argument=Condition to check, written as a flags list, a counter comparison or a slider comparison
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.triggerCondition=Condition Type
+triggers.CorreWithCare/TriggerTrigger.attributes.description.triggerCondition=Which kind of expression the condition field is parsed as
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.delay=Delay
+triggers.CorreWithCare/TriggerTrigger.attributes.description.delay=Seconds to wait before the linked triggers are activated or deactivated
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.activateOnTransition=Activate On Transition
+triggers.CorreWithCare/TriggerTrigger.attributes.description.activateOnTransition=Works across the whole level instead of only while the player stands inside this trigger
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.matchPosition=Match Position
+triggers.CorreWithCare/TriggerTrigger.attributes.description.matchPosition=Move the linked triggers onto this trigger's area while it is active
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.oneUse=One Use
+triggers.CorreWithCare/TriggerTrigger.attributes.description.oneUse=Remove this trigger once it activates
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.onlyOnEnter=Only On Enter
+triggers.CorreWithCare/TriggerTrigger.attributes.description.onlyOnEnter=Never keep updating the linked triggers after the first activation
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.randomize=Randomize
+triggers.CorreWithCare/TriggerTrigger.attributes.description.randomize=Activate only one randomly picked linked trigger
+## Particle Detonator
+
+entities.CorreWithCare/ParticleDetonator.placements.name.default=Particle Detonator
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.particleDirectory=Texture Directory
+entities.CorreWithCare/ParticleDetonator.attributes.description.particleDirectory=Texture path of the particles\nA single texture renders as it is, numbered frames (00, 01, 02 ...) play as an animation
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.particleColors=Colors
+entities.CorreWithCare/ParticleDetonator.attributes.description.particleColors=Comma separated color list, every particle picks one at random
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.flag=Flag
+entities.CorreWithCare/ParticleDetonator.attributes.description.flag=Blows up once whenever this flag turns on, and again every time it turns on after being off
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minSpeed=Min Speed
+entities.CorreWithCare/ParticleDetonator.attributes.description.minSpeed=Shortest launch speed of the particles, in pixels per second
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxSpeed=Max Speed
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxSpeed=Fastest launch speed of the particles, in pixels per second
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minExplodeRange=Min Explode Range
+entities.CorreWithCare/ParticleDetonator.attributes.description.minExplodeRange=Smallest launch direction, in degrees\n0 points up, positive values turn clockwise\n-180 and 180 cover the whole circle
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxExplodeRange=Max Explode Range
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxExplodeRange=Biggest launch direction, in degrees\n0 points up, positive values turn clockwise\n-180 and 180 cover the whole circle
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minAfterReleaseAccelerationX=Min After Release Acceleration X
+entities.CorreWithCare/ParticleDetonator.attributes.description.minAfterReleaseAccelerationX=Smallest extra horizontal acceleration applied after launch, in pixels per second squared\nNegative values push the particles left
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxAfterReleaseAccelerationX=Max After Release Acceleration X
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxAfterReleaseAccelerationX=Biggest extra horizontal acceleration applied after launch, in pixels per second squared\nNegative values push the particles left
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minAfterReleaseAccelerationY=Min After Release Acceleration Y
+entities.CorreWithCare/ParticleDetonator.attributes.description.minAfterReleaseAccelerationY=Smallest extra vertical acceleration applied after launch, in pixels per second squared\nNegative values push the particles up
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxAfterReleaseAccelerationY=Max After Release Acceleration Y
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxAfterReleaseAccelerationY=Biggest extra vertical acceleration applied after launch, in pixels per second squared\nNegative values push the particles up
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minDeceleration=Min Deceleration
+entities.CorreWithCare/ParticleDetonator.attributes.description.minDeceleration=Smallest slowdown applied after launch, in pixels per second squared\nNegative values speed the particles up instead
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxDeceleration=Max Deceleration
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxDeceleration=Biggest slowdown applied after launch, in pixels per second squared\nNegative values speed the particles up instead
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.particleCount=Particle Count
+entities.CorreWithCare/ParticleDetonator.attributes.description.particleCount=Number of particles released by one explosion
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minAppearTime=Min Appear Time
+entities.CorreWithCare/ParticleDetonator.attributes.description.minAppearTime=Shortest fade in time of a particle
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxAppearTime=Max Appear Time
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxAppearTime=Longest fade in time of a particle
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minExistTime=Min Exist Time
+entities.CorreWithCare/ParticleDetonator.attributes.description.minExistTime=Shortest time a particle stays fully visible between fading in and fading out
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxExistTime=Max Exist Time
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxExistTime=Longest time a particle stays fully visible between fading in and fading out
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minFadeTime=Min Fade Time
+entities.CorreWithCare/ParticleDetonator.attributes.description.minFadeTime=Shortest fade out time of a particle
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxFadeTime=Max Fade Time
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxFadeTime=Longest fade out time of a particle
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minParticleRotation=Min Particle Rotation
+entities.CorreWithCare/ParticleDetonator.attributes.description.minParticleRotation=Smallest initial rotation, in degrees\n0 matches the orientation of the texture file
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxParticleRotation=Max Particle Rotation
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxParticleRotation=Biggest initial rotation, in degrees\n0 matches the orientation of the texture file
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minRotateSpeed=Min Rotate Speed
+entities.CorreWithCare/ParticleDetonator.attributes.description.minRotateSpeed=Smallest spin speed, in degrees per second\nNegative values spin the other way
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxRotateSpeed=Max Rotate Speed
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxRotateSpeed=Fastest spin speed, in degrees per second\nNegative values spin the other way
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.minFrameRate=Min Frame Rate
+entities.CorreWithCare/ParticleDetonator.attributes.description.minFrameRate=Slowest animation speed of a particle, in frames per second\n0 keeps the texture on its first frame
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.maxFrameRate=Max Frame Rate
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxFrameRate=Fastest animation speed of a particle, in frames per second\n0 keeps the texture on its first frame
+
+entities.CorreWithCare/ParticleDetonator.attributes.name.depth=Depth
+entities.CorreWithCare/ParticleDetonator.attributes.description.depth=Rendering depth of the particles
