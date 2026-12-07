@@ -341,35 +341,6 @@ entities.CorreWithCare/TriggerTriggerer.placements.name.flag=Trigger Triggerer (
 entities.CorreWithCare/TriggerTriggerer.placements.name.counter=Trigger Triggerer (On Counter Expression)
 entities.CorreWithCare/TriggerTriggerer.placements.name.slider=Trigger Triggerer (On Slider Expression)
 
-# Trigger Trigger
-
-triggers.CorreWithCare/TriggerTrigger.placements.name.flag=Trigger Trigger (On Flags)
-triggers.CorreWithCare/TriggerTrigger.placements.name.counter=Trigger Trigger (On Counter Expression)
-triggers.CorreWithCare/TriggerTrigger.placements.name.slider=Trigger Trigger (On Slider Expression)
-
-triggers.CorreWithCare/TriggerTrigger.attributes.name.argument=Condition
-triggers.CorreWithCare/TriggerTrigger.attributes.description.argument=Condition to check, written as a flags list, a counter comparison or a slider comparison
-
-triggers.CorreWithCare/TriggerTrigger.attributes.name.triggerCondition=Condition Type
-triggers.CorreWithCare/TriggerTrigger.attributes.description.triggerCondition=Which kind of expression the condition field is parsed as
-
-triggers.CorreWithCare/TriggerTrigger.attributes.name.delay=Delay
-triggers.CorreWithCare/TriggerTrigger.attributes.description.delay=Seconds to wait before the linked triggers are activated or deactivated
-
-triggers.CorreWithCare/TriggerTrigger.attributes.name.activateOnTransition=Activate On Transition
-triggers.CorreWithCare/TriggerTrigger.attributes.description.activateOnTransition=Works across the whole level instead of only while the player stands inside this trigger
-
-triggers.CorreWithCare/TriggerTrigger.attributes.name.matchPosition=Match Position
-triggers.CorreWithCare/TriggerTrigger.attributes.description.matchPosition=Move the linked triggers onto this trigger's area while it is active
-
-triggers.CorreWithCare/TriggerTrigger.attributes.name.oneUse=One Use
-triggers.CorreWithCare/TriggerTrigger.attributes.description.oneUse=Remove this trigger once it activates
-
-triggers.CorreWithCare/TriggerTrigger.attributes.name.onlyOnEnter=Only On Enter
-triggers.CorreWithCare/TriggerTrigger.attributes.description.onlyOnEnter=Never keep updating the linked triggers after the first activation
-
-triggers.CorreWithCare/TriggerTrigger.attributes.name.randomize=Randomize
-triggers.CorreWithCare/TriggerTrigger.attributes.description.randomize=Activate only one randomly picked linked trigger
 ## Particle Detonator
 
 entities.CorreWithCare/ParticleDetonator.placements.name.default=Particle Detonator
@@ -454,3 +425,70 @@ entities.CorreWithCare/ParticleDetonator.attributes.description.maxFrameRate=Fas
 
 entities.CorreWithCare/ParticleDetonator.attributes.name.depth=Depth
 entities.CorreWithCare/ParticleDetonator.attributes.description.depth=Rendering depth of the particles
+
+## Sample Endscreen Controller
+
+entities.CorreWithCare/SampleEndscreenController.placements.name.controller=Sample Endscreen Controller
+
+entities.CorreWithCare/SampleEndscreenController.attributes.description.atlas=Folder under Graphics/Atlases that every layer image is loaded from
+entities.CorreWithCare/SampleEndscreenController.attributes.description.layers=Background layers of this screen, edited with the Edit Layers button
+entities.CorreWithCare/SampleEndscreenController.attributes.description.title=Title drawn in the middle of the screen, either a dialog key or plain text
+entities.CorreWithCare/SampleEndscreenController.attributes.description.showTitle=Whether the title and its underline are drawn
+entities.CorreWithCare/SampleEndscreenController.attributes.description.subText1=Extra line of text shown above the statistics
+entities.CorreWithCare/SampleEndscreenController.attributes.description.subText1Color=Color of the first extra text line
+entities.CorreWithCare/SampleEndscreenController.attributes.description.subText2=Second, smaller extra line of text
+entities.CorreWithCare/SampleEndscreenController.attributes.description.subText2Color=Color of the second extra text line
+entities.CorreWithCare/SampleEndscreenController.attributes.description.music=Music event played on this screen, empty uses the vanilla area complete music
+entities.CorreWithCare/SampleEndscreenController.attributes.description.hideVanillaTimer=Hide the speedrun timer in the bottom left corner
+entities.CorreWithCare/SampleEndscreenController.attributes.description.startX=Camera scroll the slide-in animation starts from, X
+entities.CorreWithCare/SampleEndscreenController.attributes.description.startY=Camera scroll the slide-in animation starts from, Y
+entities.CorreWithCare/SampleEndscreenController.attributes.description.centerX=Camera scroll the slide-in animation ends at, X
+entities.CorreWithCare/SampleEndscreenController.attributes.description.centerY=Camera scroll the slide-in animation ends at, Y
+entities.CorreWithCare/SampleEndscreenController.attributes.description.offsetX=Offset added to every layer position, X
+entities.CorreWithCare/SampleEndscreenController.attributes.description.offsetY=Offset added to every layer position, Y
+entities.CorreWithCare/SampleEndscreenController.attributes.description.slideDuration=Seconds the slide-in animation takes
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requiredTime=Only use this screen when the clear time in seconds is at most this, 0 disables the check
+entities.CorreWithCare/SampleEndscreenController.attributes.description.showTime=Show the clear time
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requiredStrawberries=Only use this screen when at least this many strawberries are collected
+entities.CorreWithCare/SampleEndscreenController.attributes.description.showStrawberries=Show the strawberry counter
+entities.CorreWithCare/SampleEndscreenController.attributes.description.strawberriesColor=Color of the strawberry counter before all strawberries are collected
+entities.CorreWithCare/SampleEndscreenController.attributes.description.strawberriesMaxColor=Color of the strawberry counter once all strawberries are collected
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requiredItemPercent=Only use this screen when at least this percentage of items is collected
+entities.CorreWithCare/SampleEndscreenController.attributes.description.showItemPercent=Show the collected items percentage
+entities.CorreWithCare/SampleEndscreenController.attributes.description.itemPercentColor=Color of the items percentage while it is below 100%
+entities.CorreWithCare/SampleEndscreenController.attributes.description.itemPercentMaxColor=Color of the items percentage at 100%
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requiredFlags=Only use this screen when all of these session flags are set, separated by commas
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requirementsCheck=Whether the statistics cover only this chapter or the whole level set
+entities.CorreWithCare/SampleEndscreenController.attributes.description.priority=Lower values are checked first when the map holds several controllers
+
+# Triggers
+
+# Trigger Trigger
+
+triggers.CorreWithCare/TriggerTrigger.placements.name.flag=Trigger Trigger (On Flags)
+triggers.CorreWithCare/TriggerTrigger.placements.name.counter=Trigger Trigger (On Counter Expression)
+triggers.CorreWithCare/TriggerTrigger.placements.name.slider=Trigger Trigger (On Slider Expression)
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.argument=Condition
+triggers.CorreWithCare/TriggerTrigger.attributes.description.argument=Condition to check, written as a flags list, a counter comparison or a slider comparison
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.triggerCondition=Condition Type
+triggers.CorreWithCare/TriggerTrigger.attributes.description.triggerCondition=Which kind of expression the condition field is parsed as
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.delay=Delay
+triggers.CorreWithCare/TriggerTrigger.attributes.description.delay=Seconds to wait before the linked triggers are activated or deactivated
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.activateOnTransition=Activate On Transition
+triggers.CorreWithCare/TriggerTrigger.attributes.description.activateOnTransition=Works across the whole level instead of only while the player stands inside this trigger
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.matchPosition=Match Position
+triggers.CorreWithCare/TriggerTrigger.attributes.description.matchPosition=Move the linked triggers onto this trigger's area while it is active
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.oneUse=One Use
+triggers.CorreWithCare/TriggerTrigger.attributes.description.oneUse=Remove this trigger once it activates
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.onlyOnEnter=Only On Enter
+triggers.CorreWithCare/TriggerTrigger.attributes.description.onlyOnEnter=Never keep updating the linked triggers after the first activation
+
+triggers.CorreWithCare/TriggerTrigger.attributes.name.randomize=Randomize
+triggers.CorreWithCare/TriggerTrigger.attributes.description.randomize=Activate only one randomly picked linked trigger

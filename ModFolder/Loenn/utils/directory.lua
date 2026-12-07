@@ -126,6 +126,17 @@ function directory.gameplayPath(empty, ignoreNumbers)
     return directory.versatilePath("Graphics/Atlases/Gameplay/", ignoreNumbers == true, true, empty)
 end
 
+--- 纯文件夹路径字段：只允许选目录，结果不带结尾斜杠。
+-- 例：选中 .../Atlases/EndScreens/Foo/ → "EndScreens/Foo"
+function directory.folderPath(trimPath, empty)
+    local options = directory.versatilePath(trimPath, false, false, empty == true)
+
+    options.allowFiles = false
+    options.allowFolders = true
+
+    return options
+end
+
 --- Gui 图集贴图路径字段（HUD 图标等）。
 -- 例：选中 .../Gui/CorreWithCare/coin.png → "CorreWithCare/coin"
 function directory.guiPath(empty)

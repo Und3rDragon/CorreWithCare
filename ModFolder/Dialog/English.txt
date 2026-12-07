@@ -3,3 +3,4 @@ modoptions_CorreWithCare_CorreCoinDisplayerY=Collectible Coin Displayer Y
 modoptions_CorreWithCare_CorreCoinRowHeight=Collectible Coin Displayer Row Height
 
 SparkyHelper_Options_BulbAction=Explosion Key
+CorreWithCare_EndScreen_Items=Items collected
