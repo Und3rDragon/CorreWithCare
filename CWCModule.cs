@@ -1,5 +1,6 @@
 using Celeste.Mod.Helpers;
 using CorreWithCare.Core;
+using MonoMod.ModInterop;
 using CorreWithCare.Utils;
 
 namespace CorreWithCare;
@@ -55,6 +56,8 @@ public class CWCModule : EverestModule
         Instance = this;
 
         LoadingManager.Load();
+
+        typeof(CorreWithCare.Imports.APIGravityHelper).ModInterop();
     }
 
     public override void Unload()

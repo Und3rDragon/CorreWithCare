@@ -1,4 +1,4 @@
-# Entities
+﻿# Entities
 
 ## Custom Credits
 
@@ -492,3 +492,33 @@ triggers.CorreWithCare/TriggerTrigger.attributes.description.onlyOnEnter=Never k
 
 triggers.CorreWithCare/TriggerTrigger.attributes.name.randomize=Randomize
 triggers.CorreWithCare/TriggerTrigger.attributes.description.randomize=Activate only one randomly picked linked trigger
+
+## Sample Slope
+
+entities.CorreWithCare/SampleSlope.placements.name.sample_slope=Sample Slope
+entities.CorreWithCare/SampleSlope.attributes.name.tiletype=Tileset Type
+entities.CorreWithCare/SampleSlope.attributes.description.tiletype=Terrain id in the map's tileset XML, e.g. 1
+entities.CorreWithCare/SampleSlope.attributes.name.bgTexture=Background Texture
+entities.CorreWithCare/SampleSlope.attributes.description.bgTexture=Use the background tileset instead of the foreground one
+entities.CorreWithCare/SampleSlope.attributes.name.surfaceSoundIndex=Surface Sound
+entities.CorreWithCare/SampleSlope.attributes.description.surfaceSoundIndex=Footstep sound index of the slope surface
+entities.CorreWithCare/SampleSlope.attributes.name.depth=Depth
+entities.CorreWithCare/SampleSlope.attributes.description.depth=Render depth
+entities.CorreWithCare/SampleSlope.attributes.name.slideMode=Slide Mode
+entities.CorreWithCare/SampleSlope.attributes.description.slideMode=No Sliding / Allow Sliding / Force Sliding
+entities.CorreWithCare/SampleSlope.attributes.name.refillOnSlide=Refill On Slide
+entities.CorreWithCare/SampleSlope.attributes.description.refillOnSlide=Whether dashing can be refilled while sliding
+entities.CorreWithCare/SampleSlope.attributes.name.stickyDash=Sticky Dash
+entities.CorreWithCare/SampleSlope.attributes.description.stickyDash=Keep the player attached while dashing
+entities.CorreWithCare/SampleSlope.attributes.name.canJumpThrough=Can Jump Through
+entities.CorreWithCare/SampleSlope.attributes.description.canJumpThrough=Only block entities coming from the sloped side
+entities.CorreWithCare/SampleSlope.attributes.name.affectPlayerSpeed=Affect Player Speed
+entities.CorreWithCare/SampleSlope.attributes.description.affectPlayerSpeed=Slow down when running up the slope and speed up when running down
+entities.CorreWithCare/SampleSlope.attributes.name.upsideDown=Upside Down
+entities.CorreWithCare/SampleSlope.attributes.description.upsideDown=Ceiling slope, only active for players with inverted gravity (GravityHelper)
+entities.CorreWithCare/SampleSlope.attributes.name.rainbow=Rainbow
+entities.CorreWithCare/SampleSlope.attributes.description.rainbow=Animate the slope with a rainbow tint
+entities.CorreWithCare/SampleSlope.attributes.name.noRender=No Render
+entities.CorreWithCare/SampleSlope.attributes.description.noRender=Skip drawing the slope entirely
+entities.CorreWithCare/SampleSlope.attributes.name.visualOnly=Visual Only
+entities.CorreWithCare/SampleSlope.attributes.description.visualOnly=Draw the slope without any collision or player platform
