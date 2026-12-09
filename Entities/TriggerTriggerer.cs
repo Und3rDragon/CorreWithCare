@@ -17,11 +17,11 @@ public class TriggerTriggerer : BaseEntity
 {
     public TriggerTriggerer(EntityData data, vec2 offset) : base(data, offset)
     {
+        Tag = Tags.TransitionUpdate;
+
         Argument = data.Attr("argument");
         TriggerCondition = data.Int("triggerCondition", 0);
         TriggerMode = data.Int("triggerMode", 0);
-
-        Tag = Tags.TransitionUpdate;
 
         switch (TriggerCondition)
         {

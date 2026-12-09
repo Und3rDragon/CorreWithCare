@@ -10,6 +10,8 @@ public class TriggerTrigger : BaseTrigger
 {
     public TriggerTrigger(EntityData data, vec2 offset) : base(data, offset)
     {
+        Tag = Tags.TransitionUpdate;
+
         Argument = data.Attr("argument");
         TriggerCondition = data.Int("triggerCondition", 0);
 
