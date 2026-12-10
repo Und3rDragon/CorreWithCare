@@ -1,5 +1,5 @@
 - Name: CorreWithCare
-  Version: 1.6.10
+  Version: 1.6.11
   DLL: Code/CorreWithCare.dll
   Dependencies:
     - Name: Everest
@@ -7,3 +7,7 @@
   OptionalDependencies:
     - Name: CommunalHelper
       Version: 1.25.10
+    - Name: MaxHelpingHand
+      Version: 1.40.11
+    - Name: DzhakeHelper
+      Version: 1.4.20
