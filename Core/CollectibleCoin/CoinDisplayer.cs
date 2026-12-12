@@ -150,7 +150,7 @@ public class CoinDisplay : Entity
         int freeIndex = FindFreeSlotIndex();
         if (freeIndex >= 0)
             OccupySlot(freeIndex, tag, startAmount);
-        else if (ActiveSlotCount < CWCModule.Settings.CorreCoinMaxSlots)
+        else if (ActiveSlotCount < CWCModule.Settings.CoinSettings.CorreCoinMaxSlots)
             OccupySlot(_slots.Count, tag, startAmount);
         else
             _waiting.Enqueue(new PendingCoin { Tag = tag, StartAmount = startAmount });
@@ -295,7 +295,7 @@ public class CoinDisplay : Entity
         private float SlotY()
         {
             Level level = _level ?? Scene as Level;
-            float baseY = CWCModule.Settings.CorreCoinDisplayerY;
+            float baseY = CWCModule.Settings.CoinSettings.CorreCoinDisplayerY;
 
             if (level is not null && !level.TimerHidden)
             {
@@ -307,7 +307,7 @@ public class CoinDisplay : Entity
                 };
             }
 
-            return baseY + _slotIndex * CWCModule.Settings.CorreCoinRowHeight;
+            return baseY + _slotIndex * CWCModule.Settings.CoinSettings.CorreCoinRowHeight;
         }
 
         public override void Update()

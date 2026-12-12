@@ -1,7 +1,17 @@
-modoptions_CorreWithCare_CorreCoinMaxSlots=金币数量显示最大槽位数量
-modoptions_CorreWithCare_CorreCoinDisplayerY=金币数量显示起始Y坐标
-modoptions_CorreWithCare_CorreCoinRowHeight=金币数量显示行距
+modoptions_CWC_CorreCoinMaxSlots=金币数量显示最大槽位数量
+modoptions_CWC_CorreCoinDisplayerY=金币数量显示起始Y坐标
+modoptions_CWC_CorreCoinRowHeight=金币数量显示行距
+modoptions_CWC_CoinSettings=收集物金币设置
+modoptions_CWC_Fixes=修复功能
+modoptions_CWC_DzhakeDecalFix=DzhakeHelper装饰物修复
+modoptions_CWC_MaddieHDBGFix=Maddie助手高清背景分层修复
+modoptions_CWC_ExplosionSetting=灯泡Refill爆炸设置
 
 SparkyHelper_Options_BulbAction=爆炸键
 
 CorreWithCare_EndScreen_Items=收集物
+
+Corre_ExternalHelperFixes=
+此选项需要地图重启才能生效
+“保存并退出”可能不会起效
+请使用“返回地图”

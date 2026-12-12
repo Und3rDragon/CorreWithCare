@@ -26,7 +26,7 @@ public class BulbDashState
         get
         {
             CWCSettings settings = CWCModule.Instance == null ? null : CWCModule.Instance._Settings as CWCSettings;
-            return settings != null && settings.BulbAction != null && settings.BulbAction.Check;
+            return settings != null && settings.ExplosionSetting.BulbAction != null && settings.ExplosionSetting.BulbAction.Check;
         }
     }
 

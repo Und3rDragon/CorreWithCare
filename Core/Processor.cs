@@ -1,20 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace CorreWithCare.Core;
+﻿namespace CorreWithCare.Core;
 
 public static class Processor
 {
+    //[exa.Load]
     public static void Load()
     {
         
     }
-
+    //[exa.Unload]
     public static void Unload()
     {
-
+        
     }
+
 }
