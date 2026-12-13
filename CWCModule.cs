@@ -1,5 +1,6 @@
-using Celeste.Mod.Helpers;
+﻿using Celeste.Mod.Helpers;
 using CorreWithCare.Core;
+using CorreWithCare.Features.ExternalHelperFix;
 using CorreWithCare.Utils;
 using FMOD.Studio;
 using MonoMod.ModInterop;
@@ -59,11 +60,26 @@ public class CWCModule : EverestModule
 
         LoadingManager.Load();
 
+        // 外部 Helper 的渲染修补：钩子常驻，是否生效由 Fixes 里的开关逐帧决定
+        MaddieHDStylegroundLayering.Instance.Load();
+        DzhakeDecalLayering.Instance.Load();
+
         typeof(CorreWithCare.Imports.APIGravityHelper).ModInterop();
+    }
+
+    public override void OnInputInitialize()
+    {
+        base.OnInputInitialize();
+
+        // 子菜单里的按键绑定：Everest 只初始化顶层绑定，这里补嵌套的那些
+        SubMenuBindings.Initialize(CWCModule.Settings);
     }
 
     public override void Unload()
     {
+        DzhakeDecalLayering.Instance.Unload();
+        MaddieHDStylegroundLayering.Instance.Unload();
+
         LoadingManager.Unload();
     }
 

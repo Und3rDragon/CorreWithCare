@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework.Input;
+﻿using CorreWithCare.Core;
+using Microsoft.Xna.Framework.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -41,6 +42,12 @@ public class CWCSettings : EverestModuleSettings
         [SettingName("SparkyHelper_Options_BulbAction")]
         [DefaultButtonBinding(Buttons.RightTrigger, Keys.Z)]
         public ButtonBinding BulbAction { get; set; }
+
+        // 在这个子菜单里挂出「键盘配置 / 游戏手柄配置」两行
+        public void CreateBulbActionEntry(TextMenuExt.SubMenu menu, bool inGame)
+        {
+            SubMenuBindings.Attach(menu, this);
+        }
     }
     public SparkyExplosionSetting ExplosionSetting { get; set; } = new();
 

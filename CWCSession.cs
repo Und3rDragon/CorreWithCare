@@ -33,5 +33,9 @@ public class CWCSession : EverestModuleSession
     /// Sliders and its reset value
     /// </summary>
     public Dictionary<string, float> slidersPerDeath = new();
+    /// <summary>
+    /// 装饰（Decal）的统一染色，为空时不对装饰做任何处理
+    /// </summary>
+    public ccolor? DecalColor = null;
     #endregion
 }

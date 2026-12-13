@@ -35,6 +35,10 @@ entities.CorreWithCare/HoldableJumpthruRight.placements.name.right=Holdable Jump
 
 entities.CorreWithCare/AutoDecaler.placements.name.autoDecaler=Auto Decaler
 
+## Decal Color Controller
+
+entities.CorreWithCare/DecalColorController.placements.name.decalColor=Decal Color Controller
+
 ## Lightning Renderer Controller
 
 entities.CorreWithCare/LightningRendererController.placements.name.map=Lightning Renderer Controller (Whole Map)
