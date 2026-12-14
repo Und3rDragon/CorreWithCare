@@ -120,6 +120,7 @@ public static class DialogChoices
 
         // On hook Level.EndCutscene（统一过场结束点）：DialogCutscene / CustomNPC / MoreCustomNPC 播完对话时都会调用
         On.Celeste.Level.EndCutscene += LevelEndCutscene;
+        On.Celeste.CutsceneEntity.EndCutscene += CutsceneEntityEndCutsceneFallback;
     }
 
     [Unload]
@@ -133,6 +134,7 @@ public static class DialogChoices
         On.Celeste.Level.SkipCutscene -= ClearChoicesOnSkip;
 
         On.Celeste.Level.EndCutscene -= LevelEndCutscene;
+        On.Celeste.CutsceneEntity.EndCutscene -= CutsceneEntityEndCutsceneFallback;
         PendingChoices.Clear();
         AccumulatedChoices.Clear();
         PendingTarget = "";
@@ -141,6 +143,34 @@ public static class DialogChoices
     // ==================== 收集：Textbox 构造时 ====================
 
     // ==================== 过场结束：统一决策（On hook Level.EndCutscene） ====================
+
+    /// <summary>
+    /// CutsceneEntity.EndCutscene 兜底接管：Level.EndCutscene 的钩子可能被 JIT 内联旁路，
+    /// 在过场实体结束时再判一次。orig 照跑（OnEnd/结束过场/自移除），随后若有待处理分支就重新锁回过场状态。
+    /// </summary>
+    private static void CutsceneEntityEndCutsceneFallback(On.Celeste.CutsceneEntity.orig_EndCutscene orig,
+        CutsceneEntity self, Level level, bool removeSelf)
+    {
+        orig(self, level, removeSelf);
+        if (HandleEndCutscene(level))
+        {
+            level.InCutscene = true;
+        }
+    }
+
+    /// <summary>
+    /// 给「直接调用 level.EndCutscene()」的过场（如 GossipNPC）用：
+    /// 先尝试接管（弹分支/无缝衔接），未接管才真正结束过场。
+    /// </summary>
+    internal static void EndCutsceneOrTakeOver(Level level)
+    {
+        if (HandleEndCutscene(level))
+        {
+            level.InCutscene = true;
+            return;
+        }
+        level.EndCutscene();
+    }
 
     /// <summary>
     /// On hook：Level.EndCutscene（统一过场结束点）。

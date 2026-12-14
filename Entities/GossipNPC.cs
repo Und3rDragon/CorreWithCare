@@ -188,7 +188,7 @@ public class GossipNPC : BaseEntity
         yield return dialog;
 
         Level level = SceneAs<Level>();
-        level.EndCutscene();
+        DialogChoices.EndCutsceneOrTakeOver(level);
         OnTalkEnd(level);
     }
 
