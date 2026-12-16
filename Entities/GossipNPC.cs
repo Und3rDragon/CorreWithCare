@@ -4,6 +4,7 @@ using CorreWithCare.Features;
 using CorreWithCare.Utils;
 using MonoMod.Utils;
 using System.Collections;
+using System.Data;
 
 namespace CorreWithCare.Entities;
 
@@ -48,6 +49,9 @@ public class GossipNPC : BaseEntity
     private bool pendingCompleteLevel;
 
     private float talkVisible = -1f;
+
+    private string visibleIfFlag;
+    private bool visibleIfFlagInverted;
 
     public GossipNPC(EntityData data, Vector2 offset, EntityID id) : base(data, offset)
     {
@@ -96,6 +100,8 @@ public class GossipNPC : BaseEntity
         }
 
         talkVisible = data.Float("iconVisibleDistance", -1f);
+        visibleIfFlag = data.Attr("visibleOnlyIfFlag");
+        visibleIfFlagInverted = data.Bool("visibleOnlyIfFlagInverted", false);
     }
 
     public override void Added(Scene scene)
@@ -117,15 +123,26 @@ public class GossipNPC : BaseEntity
 
         Player player = SceneAs<Level>().Tracker.GetEntity<Player>();
 
+        if (visibleIfFlag.HasValidContent())
+        {
+            sprite.Visible = visibleIfFlagInverted ?
+                !visibleIfFlag.GetFlag() :
+                visibleIfFlag.GetFlag();
+        }
+
         if(talkVisible > 0f && player?.Scene != null)
         {
             vec2 distance = player.BottomCenter - BottomCenter;
-            talker.Visible = talkVisible > distance.Length();
+            talker.Visible = sprite.Visible ?
+                talkVisible > distance.Length() :
+                false;
         }
 
-        if (talker != null && !string.IsNullOrEmpty(onlyIfFlag))
+        if (talker != null && onlyIfFlag.HasValidContent())
         {
-            talker.Enabled = (SceneAs<Level>().Session.GetFlag(onlyIfFlag) != onlyIfFlagInverted);
+            talker.Enabled = sprite.Visible ?
+                (onlyIfFlag.GetFlag() != onlyIfFlagInverted) :
+                false;
         }
     }
 
