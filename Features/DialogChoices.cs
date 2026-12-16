@@ -241,26 +241,15 @@ public static class DialogChoices
         if (choiceNodes.Count == 0)
             return;
 
-        // 读取当前 events（可能已被其他钩子更新），在其基础上追加 choice 事件
-        var currentEvents = selfData.Get<Func<ien>[]>("events") ?? events ?? new Func<ien>[0];
-        int baseCount = currentEvents.Length;
-
         var choiceEvents = new List<Func<ien>>();
         for (int i = 0; i < choiceNodes.Count; i++)
         {
             var ch = choiceNodes[i];
-            // 给 choice 节点设置 Index，Textbox 播放到该位置时触发累积
-            ch.Index = baseCount + choiceEvents.Count;
             var copy = ch; // 避免闭包自引用
             choiceEvents.Add(() => AccumulateChoiceCoroutine(copy));
         }
 
-        var newEvents = new Func<ien>[currentEvents.Length + choiceEvents.Count];
-        Array.Copy(currentEvents, newEvents, currentEvents.Length);
-        for (int i = 0; i < choiceEvents.Count; i++)
-            newEvents[currentEvents.Length + i] = choiceEvents[i];
-
-        selfData.Set("events", newEvents);
+        DialogCommands.QueueEvents(self, choiceNodes, choiceEvents);
     }
 
     /// <summary>播放到 choice 位置时累积该选项到全局池（去重）。</summary>
@@ -317,24 +306,15 @@ public static class DialogChoices
         if (jumpNodes.Count == 0)
             return;
 
-        var currentEvents = selfData.Get<Func<ien>[]>("events") ?? events ?? new Func<ien>[0];
-        int baseCount = currentEvents.Length;
-
         var jumpEvents = new List<Func<ien>>();
         for (int i = 0; i < jumpNodes.Count; i++)
         {
             var jump = jumpNodes[i];
-            jump.Index = baseCount + jumpEvents.Count;
             var copy = jump; // 避免闭包自引用
             jumpEvents.Add(() => JumpToCoroutine(copy));
         }
 
-        var newEvents = new Func<ien>[currentEvents.Length + jumpEvents.Count];
-        Array.Copy(currentEvents, newEvents, currentEvents.Length);
-        for (int i = 0; i < jumpEvents.Count; i++)
-            newEvents[currentEvents.Length + i] = jumpEvents[i];
-
-        selfData.Set("events", newEvents);
+        DialogCommands.QueueEvents(self, jumpNodes, jumpEvents);
     }
     /// <summary>播放到 jumpto 时标记待跳转（检测可选 flag 后），由过场结束钩子无缝衔接。</summary>
     private static ien JumpToCoroutine(CorreJumpToNode jump)

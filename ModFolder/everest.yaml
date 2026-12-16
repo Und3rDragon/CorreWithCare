@@ -1,5 +1,5 @@
 - Name: CorreWithCare
-  Version: 1.6.14
+  Version: 1.6.15
   DLL: Code/CorreWithCare.dll
   Dependencies:
     - Name: Everest

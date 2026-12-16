@@ -100,6 +100,7 @@ public static class DialogCommands
     {
         IL.Celeste.FancyText.Parse += ParseCorreTriggers;
         On.Celeste.Textbox.ctor_string_Language_Func1Array += AddCorreEvents;
+        On.Celeste.Textbox.Update += InstallPendingEvents;
         On.Celeste.Level.SkipCutscene += SkipCutscene;
     }
 
@@ -108,6 +109,7 @@ public static class DialogCommands
     {
         IL.Celeste.FancyText.Parse -= ParseCorreTriggers;
         On.Celeste.Textbox.ctor_string_Language_Func1Array -= AddCorreEvents;
+        On.Celeste.Textbox.Update -= InstallPendingEvents;
         On.Celeste.Level.SkipCutscene -= SkipCutscene;
     }
 
@@ -169,7 +171,7 @@ public static class DialogCommands
 
     // ==================== 事件层：Textbox 构造钩子 ====================
 
-    /// <summary>Textbox 构造时把 CorreTrigger 节点转换为 events 协程，对话到点自动触发。</summary>
+    /// <summary>Textbox 构造时把 CorreTrigger 节点转换为事件协程，登记待首次 Update 时安装进 events。</summary>
     private static void AddCorreEvents(On.Celeste.Textbox.orig_ctor_string_Language_Func1Array orig,
         Textbox self, string dialog, Language language, Func<ien>[] events)
     {
@@ -178,35 +180,80 @@ public static class DialogCommands
         var selfData = new DynamicData(self);
         var text = selfData.Get<FancyText.Text>("text");
 
-        // 读取当前 events（可能已被其他钩子更新），在其基础上追加
-        var currentEvents = selfData.Get<Func<ien>[]>("events") ?? events ?? new Func<ien>[0];
-        int baseCount = currentEvents.Length;
-
+        var correNodes = new List<FancyText.Trigger>();
         var correEvents = new List<Func<ien>>();
 
         foreach (var node in text.Nodes)
         {
             if (node is CorreTriggerNode trg)
             {
-                trg.Index = baseCount + correEvents.Count;
                 Level level = Engine.Scene as Level;
                 var cutscene = Get(trg.ID, level?.Tracker.GetEntity<Player>(), level, trg.Params);
                 var copy = cutscene; // 避免闭包自引用
                 if (trg.Concurrent)
                     cutscene = () => WrapCoroutine(copy());
+                correNodes.Add(trg);
                 correEvents.Add(cutscene);
             }
         }
 
-        if (correEvents.Count == 0)
-            return;
+        if (correEvents.Count > 0)
+            QueueEvents(self, correNodes, correEvents);
+    }
 
-        var newEvents = new Func<ien>[currentEvents.Length + correEvents.Count];
-        Array.Copy(currentEvents, newEvents, currentEvents.Length);
-        for (int i = 0; i < correEvents.Count; i++)
-            newEvents[currentEvents.Length + i] = correEvents[i];
+    // ==================== 事件安装：延后到 Textbox 首次 Update ====================
 
-        selfData.Set("events", newEvents);
+    private const string PendingEventsKey = "CorreWithCare:PendingEvents";
+
+    internal sealed class PendingEvent
+    {
+        public FancyText.Trigger Node;
+        public Func<ien> Event;
+    }
+
+    /// <summary>
+    /// 登记待追加进 events 的事件（节点 + 协程工厂）。
+    /// 不在构造钩子里直接写入：其他 Mod 的 Textbox 构造后置钩子（如 PrismaticHelper）
+    /// 会用旧的 events 参数整体重建 events 字段，把先写入的事件覆盖掉。
+    /// 延后到 Textbox 首次 Update（此时所有构造钩子都已结束）再统一追加。
+    /// </summary>
+    internal static void QueueEvents(Textbox self, IReadOnlyList<FancyText.Trigger> nodes, IReadOnlyList<Func<ien>> events)
+    {
+        DynamicData selfData = new(self);
+        if (!selfData.TryGet(PendingEventsKey, out List<PendingEvent> pending) || pending == null)
+        {
+            pending = new List<PendingEvent>();
+            selfData.Set(PendingEventsKey, pending);
+        }
+
+        for (int i = 0; i < nodes.Count && i < events.Count; i++)
+            pending.Add(new PendingEvent { Node = nodes[i], Event = events[i] });
+    }
+
+    /// <summary>Textbox 首次 Update：把登记的 CWC 事件追加到 events 末尾并写好节点 Index。</summary>
+    private static void InstallPendingEvents(On.Celeste.Textbox.orig_Update orig, Textbox self)
+    {
+        DynamicData selfData = new(self);
+        if (selfData.TryGet(PendingEventsKey, out List<PendingEvent> pending) && pending != null)
+        {
+            selfData.Set(PendingEventsKey, (List<PendingEvent>)null);
+
+            if (pending.Count > 0)
+            {
+                var currentEvents = selfData.Get<Func<ien>[]>("events") ?? new Func<ien>[0];
+                var newEvents = new Func<ien>[currentEvents.Length + pending.Count];
+                Array.Copy(currentEvents, newEvents, currentEvents.Length);
+                for (int i = 0; i < pending.Count; i++)
+                {
+                    pending[i].Node.Index = currentEvents.Length + i;
+                    newEvents[currentEvents.Length + i] = pending[i].Event;
+                }
+
+                selfData.Set("events", newEvents);
+            }
+        }
+
+        orig(self);
     }
 
     // ==================== 跳过处理 ====================
