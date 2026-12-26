@@ -61,10 +61,16 @@ public class CWCModule : EverestModule
         LoadingManager.Load();
 
         // 外部 Helper 的渲染修补：钩子常驻，是否生效由 Fixes 里的开关逐帧决定
-        MaddieHDStylegroundLayering.Instance.Load();
+        HDLayeringFix.Instance.Load();
         DzhakeDecalLayering.Instance.Load();
 
         typeof(CorreWithCare.Imports.APIGravityHelper).ModInterop();
+    }
+
+    public override void LoadContent(bool firstLoad)
+    {
+        base.LoadContent(firstLoad);
+        HDLayeringFix.Instance.LoadContent();
     }
 
     public override void OnInputInitialize()
@@ -78,7 +84,7 @@ public class CWCModule : EverestModule
     public override void Unload()
     {
         DzhakeDecalLayering.Instance.Unload();
-        MaddieHDStylegroundLayering.Instance.Unload();
+        HDLayeringFix.Instance.Unload();
 
         LoadingManager.Unload();
     }

@@ -4,7 +4,7 @@ modoptions_CWC_CorreCoinRowHeight=金币数量显示行距
 modoptions_CWC_CoinSettings=收集物金币设置
 modoptions_CWC_Fixes=修复功能
 modoptions_CWC_DzhakeDecalFix=DzhakeHelper装饰物修复
-modoptions_CWC_MaddieHDBGFix=Maddie助手高清背景分层修复
+modoptions_CWC_MaddieHDBGFix=高清背景分层修复
 modoptions_CWC_ExplosionSetting=灯泡Refill爆炸设置
 
 SparkyHelper_Options_BulbAction=爆炸键
