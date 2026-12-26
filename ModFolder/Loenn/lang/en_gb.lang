@@ -526,3 +526,7 @@ entities.CorreWithCare/SampleSlope.attributes.name.noRender=No Render
 entities.CorreWithCare/SampleSlope.attributes.description.noRender=Skip drawing the slope entirely
 entities.CorreWithCare/SampleSlope.attributes.name.visualOnly=Visual Only
 entities.CorreWithCare/SampleSlope.attributes.description.visualOnly=Draw the slope without any collision or player platform
+## HD Layer Fix Check Controller
+entities.CorreWithCare/HDFixCheckController.placements.name.check=HD Layer Fix Check Controller
+entities.CorreWithCare/HDFixCheckController.attributes.name.State=Required HD Layer Fix State
+entities.CorreWithCare/HDFixCheckController.attributes.description.State=Show the postcard and return to map when the current HD Layer Fix setting is not this value
