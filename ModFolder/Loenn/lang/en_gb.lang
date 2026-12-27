@@ -530,3 +530,22 @@ entities.CorreWithCare/SampleSlope.attributes.description.visualOnly=Draw the sl
 entities.CorreWithCare/HDFixCheckController.placements.name.check=HD Layer Fix Check Controller
 entities.CorreWithCare/HDFixCheckController.attributes.name.State=Required HD Layer Fix State
 entities.CorreWithCare/HDFixCheckController.attributes.description.State=Show the postcard and return to map when the current HD Layer Fix setting is not this value
+
+## Present Box
+
+entities.SparkyHelper/PresentBox.placements.name.PresentBox=Present Box
+
+entities.SparkyHelper/PresentBox.attributes.name.presentType=Present Type
+entities.SparkyHelper/PresentBox.attributes.description.presentType=The reward released when the box is blown up\nSingleRefill and DoubleRefill release a one-use refill\nWattsonCharge activates the bulb
+
+entities.SparkyHelper/PresentBox.attributes.name.depth=Depth
+entities.SparkyHelper/PresentBox.attributes.description.depth=Rendering depth of the box
+
+entities.SparkyHelper/PresentBox.attributes.name.textureDirectory=Texture Directory
+entities.SparkyHelper/PresentBox.attributes.description.textureDirectory=Directory of the box, debris and bow textures\nIt must end with a slash
+
+entities.SparkyHelper/PresentBox.attributes.name.flashSpriteTag=Flash Sprite Tag
+entities.SparkyHelper/PresentBox.attributes.description.flashSpriteTag=SpriteBank tag of the flash animation
+
+entities.SparkyHelper/PresentBox.attributes.name.removeDebris=Remove Debris
+entities.SparkyHelper/PresentBox.attributes.description.removeDebris=Do not spawn box debris when the box is blown up
