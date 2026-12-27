@@ -55,7 +55,7 @@ public class CWCSettings : EverestModuleSettings
     public class PatchFixes
     {
         public bool DzhakeDecalFix { get; set; } = false;
-        public bool MaddieHDBGFix { get; set; } = false;
+        public bool HDLayerFix { get; set; } = false;
     }
     [SettingInGame(false)]
     [SettingSubText("Corre_ExternalHelperFixes")]

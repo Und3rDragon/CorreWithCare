@@ -2,9 +2,9 @@ modoptions_CWC_CorreCoinMaxSlots=Collectible Coin Max Slots
 modoptions_CWC_CorreCoinDisplayerY=Collectible Coin Displayer Y
 modoptions_CWC_CorreCoinRowHeight=Collectible Coin Displayer Row Height
 modoptions_CWC_CoinSettings=Collectible Coin Settings
-modoptions_CWC_Fixes=Helper Patches
+modoptions_CWC_Fixes=External Mod Fixes
 modoptions_CWC_DzhakeDecalFix=DzhakeHelper Decal Fix
-modoptions_CWC_MaddieHDBGFix=Maddie's HD Styleground Layer Fix
+modoptions_CWC_HDLayerFix=HD Layer Fix
 modoptions_CWC_ExplosionSetting=Bulb Refill Explosion Binding
 
 SparkyHelper_Options_BulbAction=Explosion Key
@@ -15,3 +15,5 @@ Corre_ExternalHelperFixes=
 This option requires the map to restart to take effect
 "Save and Exit" may not be effective
 Use "Return to Map" instead
+postcard_CWC_HDFixCheck_enabled=This map requires the HD Layer Fix feature to be {#ff0000}enabled{#}{n}Please go to the main menu and enter Mod Options{n}Find Corre With Care's "External Mod Fixes" and toggle "HD Layer Fix"
+postcard_CWC_HDFixCheck_disabled=This map requires the HD Layer Fix feature to be {#ff0000}disabled{#}{n}Please go to the main menu and enter Mod Options{n}Find Corre With Care's "External Mod Fixes" and toggle "HD Layer Fix"

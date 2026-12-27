@@ -10,9 +10,9 @@ using MonoMod.RuntimeDetour;
 
 namespace CorreWithCare.Features.ExternalHelperFix;
 
-public class MaddieHDStylegroundLayering
+public class HDLayeringFix
 {
-    public static readonly MaddieHDStylegroundLayering Instance = new();
+    public static readonly HDLayeringFix Instance = new();
 
     private const int GameWidth = 320;
     private const int GameHeight = 180;
@@ -26,6 +26,8 @@ public class MaddieHDStylegroundLayering
     private Hook? backgroundOutputHook;
     private Hook? foregroundOutputHook;
     private static BlendState? premultiplied;
+    private Effect? alphaGrade;
+    private Effect? standardColorGrade;
     private Type? hdType;
     private Type? animatedHdType;
     private Action<Parallax, Scene>? drawHd;
@@ -85,11 +87,37 @@ public class MaddieHDStylegroundLayering
         On.Celeste.BackdropRenderer.Render += CaptureStylegrounds;
     }
 
+    public void LoadContent()
+    {
+        if (hdType == null || alphaGrade != null)
+            return;
+
+        try
+        {
+            ModAsset? asset = Everest.Content.Get("CorreWithCare:/Effects/CorreWithCare/ColorGradeAlpha.cso");
+            if (asset != null)
+            {
+                alphaGrade = new Effect(Engine.Graphics.GraphicsDevice, asset.Data);
+                Log.Info("Loaded the alpha-aware color grade effect.");
+            }
+            else
+            {
+                Log.Info("The alpha-aware color grade effect asset was not found.");
+            }
+        }
+        catch (Exception exception)
+        {
+            Log.Info("Failed to load the alpha-aware color grade effect: " + exception);
+            alphaGrade = null;
+        }
+    }
+
     public void Unload()
     {
         if (backgroundOutputHook == null)
             return;
 
+        RestoreColorGrade();
         On.Celeste.BackdropRenderer.Render -= CaptureStylegrounds;
         On.Celeste.Level.End -= ReleaseLevelBuffers;
         On.Celeste.Level.Render -= TrackLevelRender;
@@ -97,6 +125,8 @@ public class MaddieHDStylegroundLayering
         foregroundOutputHook = null;
         backgroundOutputHook.Dispose();
         backgroundOutputHook = null;
+        alphaGrade?.Dispose();
+        alphaGrade = null;
         premultiplied?.Dispose();
         premultiplied = null;
         DisposeBuffers();
@@ -106,12 +136,17 @@ public class MaddieHDStylegroundLayering
     {
         renderingLevel = level;
         nextBuffer = 0;
+        if (CWCModule.Settings.Fixes.HDLayerFix && alphaGrade != null &&
+            (RequiresReordering(level.Background.Backdrops, false) ||
+             RequiresReordering(level.Foreground.Backdrops, true)))
+            InstallAlphaGrade();
         try
         {
             orig(level);
         }
         finally
         {
+            RestoreColorGrade();
             renderingLevel = null;
             backgroundPasses.Clear();
             foregroundPasses.Clear();
@@ -153,7 +188,7 @@ public class MaddieHDStylegroundLayering
     private void CaptureStylegrounds(On.Celeste.BackdropRenderer.orig_Render orig,
         BackdropRenderer renderer, Scene scene)
     {
-        if (!CWCModule.Settings.Fixes.MaddieHDBGFix || renderingLevel is not { } level || scene != level ||
+        if (!CWCModule.Settings.Fixes.HDLayerFix || renderingLevel is not { } level || scene != level ||
             (renderer != level.Background && renderer != level.Foreground))
         {
             orig(renderer, scene);
@@ -162,7 +197,8 @@ public class MaddieHDStylegroundLayering
 
         bool foreground = renderer == level.Foreground;
         List<StylegroundPass> passes = foreground ? foregroundPasses : backgroundPasses;
-        if (passes.Count != 0 || !RequiresReordering(renderer.Backdrops, foreground))
+        bool reorder = RequiresReordering(renderer.Backdrops, foreground);
+        if (passes.Count != 0 || !reorder)
         {
             orig(renderer, scene);
             return;
@@ -192,7 +228,8 @@ public class MaddieHDStylegroundLayering
             {
                 if (IsHd(layer))
                 {
-                    CaptureOrdinaryRun(orig, renderer, scene, device, passes);
+                    CaptureOrdinaryRun(orig, renderer, scene, device, passes, 0f,
+                        foreground ? null : level);
                     passes.Add(new StylegroundPass((Parallax)layer, null));
                 }
                 else
@@ -200,7 +237,8 @@ public class MaddieHDStylegroundLayering
                     ordinaryRun.Add(layer);
                 }
             }
-            CaptureOrdinaryRun(orig, renderer, scene, device, passes, foreground ? fade : 0f);
+            CaptureOrdinaryRun(orig, renderer, scene, device, passes, fade,
+                foreground ? null : level);
         }
         finally
         {
@@ -214,13 +252,12 @@ public class MaddieHDStylegroundLayering
         {
             level.BackgroundColor = Color.Transparent;
             device.Clear(Color.Transparent);
-            DrawStylegroundFade(renderer, fade);
         }
     }
 
     private void CaptureOrdinaryRun(On.Celeste.BackdropRenderer.orig_Render orig,
         BackdropRenderer renderer, Scene scene, GraphicsDevice device,
-        List<StylegroundPass> passes, float fade = 0f)
+        List<StylegroundPass> passes, float fade = 0f, Level? bloomLevel = null)
     {
         if (ordinaryRun.Count == 0 && fade <= 0f)
             return;
@@ -238,6 +275,8 @@ public class MaddieHDStylegroundLayering
         if (ordinaryRun.Count != 0)
             orig(renderer, scene);
         DrawStylegroundFade(renderer, fade);
+        if (bloomLevel != null)
+            bloomLevel.Bloom.Apply(buffer, bloomLevel);
         ordinaryRun.Clear();
         passes.Add(new StylegroundPass(null, buffer));
     }
@@ -258,9 +297,39 @@ public class MaddieHDStylegroundLayering
         }
     }
 
-    private void DrawOrderedBackground(Action orig) => DrawOrderedStylegrounds(orig, backgroundPasses);
+    private void DrawOrderedBackground(Action orig)
+    {
+        DrawOrderedStylegrounds(orig, backgroundPasses);
+    }
 
-    private void DrawOrderedForeground(Action orig) => DrawOrderedStylegrounds(orig, foregroundPasses);
+    private void DrawOrderedForeground(Action orig)
+    {
+        RestoreColorGrade();
+        DrawOrderedStylegrounds(orig, foregroundPasses);
+    }
+
+    private void InstallAlphaGrade()
+    {
+        if (alphaGrade == null)
+            return;
+
+        ConfigureAlphaGrade(alphaGrade);
+        if (GFX.FxColorGrading != alphaGrade)
+        {
+            standardColorGrade = GFX.FxColorGrading;
+            GFX.FxColorGrading = alphaGrade;
+        }
+    }
+
+    private void RestoreColorGrade()
+    {
+        if (standardColorGrade == null)
+            return;
+
+        if (GFX.FxColorGrading == alphaGrade)
+            GFX.FxColorGrading = standardColorGrade;
+        standardColorGrade = null;
+    }
 
     private void DrawOrderedStylegrounds(Action orig, List<StylegroundPass> passes)
     {
@@ -280,7 +349,7 @@ public class MaddieHDStylegroundLayering
         }
     }
 
-    private static void DrawOrdinaryStylegrounds(Level level, RenderTarget2D texture)
+    private void DrawOrdinaryStylegrounds(Level level, RenderTarget2D texture)
     {
         Vector2 size = new(GameWidth, GameHeight);
         Vector2 scaledSize = size / level.ZoomTarget;
@@ -297,9 +366,12 @@ public class MaddieHDStylegroundLayering
             effects = SpriteEffects.FlipHorizontally;
         }
 
+        if (alphaGrade != null)
+            ConfigureAlphaGrade(alphaGrade);
+
         Draw.SpriteBatch.Begin(SpriteSortMode.Deferred, premultiplied,
             SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone,
-            ColorGrade.Effect, Matrix.CreateScale(HdScale) * Engine.ScreenMatrix);
+            alphaGrade ?? ColorGrade.Effect, Matrix.CreateScale(HdScale) * Engine.ScreenMatrix);
         try
         {
             Draw.SpriteBatch.Draw(texture, origin + padding, texture.Bounds, Color.White,
@@ -308,6 +380,33 @@ public class MaddieHDStylegroundLayering
         finally
         {
             Draw.SpriteBatch.End();
+        }
+    }
+
+    private static void ConfigureAlphaGrade(Effect effect)
+    {
+        MTexture? from = ColorGrade.from;
+        MTexture? to = ColorGrade.to;
+        if (from == null || to == null)
+            return;
+
+        float percent = Calc.Clamp(ColorGrade.percent, 0f, 1f);
+        if (from == to || percent <= 0f)
+        {
+            effect.CurrentTechnique = effect.Techniques["ColorGradeAlphaSingle"];
+            Engine.Graphics.GraphicsDevice.Textures[1] = from.Texture.Texture_Safe;
+        }
+        else if (percent >= 1f)
+        {
+            effect.CurrentTechnique = effect.Techniques["ColorGradeAlphaSingle"];
+            Engine.Graphics.GraphicsDevice.Textures[1] = to.Texture.Texture_Safe;
+        }
+        else
+        {
+            effect.CurrentTechnique = effect.Techniques["ColorGradeAlpha"];
+            effect.Parameters["percent"].SetValue(percent);
+            Engine.Graphics.GraphicsDevice.Textures[1] = from.Texture.Texture_Safe;
+            Engine.Graphics.GraphicsDevice.Textures[2] = to.Texture.Texture_Safe;
         }
     }
 }
