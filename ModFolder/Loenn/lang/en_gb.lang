@@ -50,35 +50,20 @@ entities.CorreWithCare/LightningRendererController.placements.name.ids=Lightning
 
 entities.CorreWithCare/GossipNPC.placements.name.npc=Gossip NPC
 
-entities.CorreWithCare/GossipNPC.attributes.name.spriteName=Sprite
 entities.CorreWithCare/GossipNPC.attributes.description.spriteName=SpriteBank ID of this NPC's look. Append "/" and an animation name to also play that animation, e.g. "theo/idle".
-entities.CorreWithCare/GossipNPC.attributes.name.mainDialogIds=Main Dialogs
 entities.CorreWithCare/GossipNPC.attributes.description.mainDialogIds=Comma-separated dialog IDs. One is played per conversation, in order; the progress is kept for the session.
-entities.CorreWithCare/GossipNPC.attributes.name.gossipDialogIds=Gossip Dialogs
 entities.CorreWithCare/GossipNPC.attributes.description.gossipDialogIds=Comma-separated dialog IDs. Once every main dialog has been played, a random one is picked each conversation. With no main dialogs, these are played from the first talk.
-entities.CorreWithCare/GossipNPC.attributes.name.endLevel=End Level
 entities.CorreWithCare/GossipNPC.attributes.description.endLevel=Complete the level right after the last main dialog, without playing gossip dialogs. Has no effect when only gossip dialogs are set.
-entities.CorreWithCare/GossipNPC.attributes.name.flipX=Flip Horizontally
 entities.CorreWithCare/GossipNPC.attributes.description.flipX=Mirror the NPC horizontally.
-entities.CorreWithCare/GossipNPC.attributes.name.flipY=Flip Vertically
 entities.CorreWithCare/GossipNPC.attributes.description.flipY=Mirror the NPC vertically.
-entities.CorreWithCare/GossipNPC.attributes.name.approachWhenTalking=Approach When Talking
 entities.CorreWithCare/GossipNPC.attributes.description.approachWhenTalking=Make the player walk over to this NPC (and turn to face it) before the dialog starts.
-entities.CorreWithCare/GossipNPC.attributes.name.approachDistance=Approach Distance
 entities.CorreWithCare/GossipNPC.attributes.description.approachDistance=Distance in pixels the player walks when "Approach When Talking" is enabled.
-entities.CorreWithCare/GossipNPC.attributes.name.indicatorOffsetX=Indicator Offset X
 entities.CorreWithCare/GossipNPC.attributes.description.indicatorOffsetX=Horizontal offset of the interaction icon.
-entities.CorreWithCare/GossipNPC.attributes.name.indicatorOffsetY=Indicator Offset Y
 entities.CorreWithCare/GossipNPC.attributes.description.indicatorOffsetY=Vertical offset of the interaction icon.
-entities.CorreWithCare/GossipNPC.attributes.name.onlyIfFlag=Only If Flag
 entities.CorreWithCare/GossipNPC.attributes.description.onlyIfFlag=Session flag that must be set for this NPC to be talkable. Empty means always talkable.
-entities.CorreWithCare/GossipNPC.attributes.name.onlyIfFlagInverted=Only If Flag Inverted
 entities.CorreWithCare/GossipNPC.attributes.description.onlyIfFlagInverted=Invert the "Only If Flag" check.
-entities.CorreWithCare/GossipNPC.attributes.name.setFlag=Set Flag
 entities.CorreWithCare/GossipNPC.attributes.description.setFlag=Session flag set once every main dialog has been played. Empty means no flag is set.
-entities.CorreWithCare/GossipNPC.attributes.name.setFlagInverted=Set Flag Inverted
 entities.CorreWithCare/GossipNPC.attributes.description.setFlagInverted=Set the "Set Flag" to false instead of true.
-entities.CorreWithCare/GossipNPC.attributes.name.customFont=Custom Font
 entities.CorreWithCare/GossipNPC.attributes.description.customFont=Font name used to render this NPC's dialog. Empty uses the default font.
 
 # ================= Bulb Refill
@@ -127,34 +112,24 @@ entities.CorreWithCare/EntityPinnerExtended.placements.name.normal=Entity Pinner
 
 # Entity Pinner Extended
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.adjustX=Offset X
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.adjustX=Horizontal offset of the point that targets are pinned to, in pixels
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.adjustY=Offset Y
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.adjustY=Vertical offset of the point that targets are pinned to, in pixels
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.depth=Depth
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.depth=Rendering depth of the entity
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.attractSpeed=Attract Speed
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.attractSpeed=Speed at which targets are pulled to the pin point, in pixels per second
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.limits=Limits
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.limits=Maximum number of pinned entities; when the count reaches it no new target is pinned until a slot frees up. -1 means unlimited
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.types=Types
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.types=Comma separated entity type names this pinner attracts, either short class names or full names
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.spriteXMLID=Sprite
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.spriteXMLID=Sprite id used for the entity visuals, leave empty to hide it
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.naiveMove=Naive Move
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.naiveMove=Move targets by setting their position directly instead of moving them with collision
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.entityCounterName=Entity Counter Name
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.entityCounterName=When set, writes per entity pin counters named Corre_Pinner_(name)_(entity id)_All and one counter per attached type
 
-entities.CorreWithCare/EntityPinnerExtended.attributes.name.roomCounterName=Room Counter Name
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.roomCounterName=When set, writes room wide pin counters shared by every pinner with the same name, named Corre_Pinner_(name)_All and one counter per attached type
 
 entities.CorreWithCare/EntityPinnerExtended.attributes.description.collider=Add a node by pressing 'N' to create a Circle collider\nAdd another node again to create a custom Rectangle hitbox
@@ -166,143 +141,100 @@ entities.CorreWithCare/SampleHeartGateHorizontal.placements.name.horizontal=Samp
 
 # Sample Heart Gate
 
-entities.CorreWithCare/SampleHeartGate.attributes.name.condition=Condition
 entities.CorreWithCare/SampleHeartGate.attributes.description.condition=Unlock requirement: heartGem, strawberry, goldenStrawberry, dash, jump, or counter \n(session counter named Corre_HeartGate_(entity id))
 
-entities.CorreWithCare/SampleHeartGate.attributes.name.requires=Requires
 entities.CorreWithCare/SampleHeartGate.attributes.description.requires=Amount of the chosen statistic needed to unlock the gate
 
-entities.CorreWithCare/SampleHeartGate.attributes.name.triggerDistance=Trigger Distance
 entities.CorreWithCare/SampleHeartGate.attributes.description.triggerDistance=Distance at which the gate appears when the player approaches
 
-entities.CorreWithCare/SampleHeartGate.attributes.name.loadingDistance=Loading Distance
 entities.CorreWithCare/SampleHeartGate.attributes.description.loadingDistance=Distance at which the gate starts counting towards its unlock requirement
 
-entities.CorreWithCare/SampleHeartGate.attributes.name.side=Side
 entities.CorreWithCare/SampleHeartGate.attributes.description.side=Side of the gate the player has to be on for counting; vertical gates use left / right, horizontal gates use down / up
 
-entities.CorreWithCare/SampleHeartGate.attributes.name.customColor=Color
 entities.CorreWithCare/SampleHeartGate.attributes.description.customColor=Fill color of the gate body
 
-entities.CorreWithCare/SampleHeartGate.attributes.name.startHidden=Start Hidden
 entities.CorreWithCare/SampleHeartGate.attributes.description.startHidden=Whether the gate stays invisible until the player gets within the trigger distance
 
-entities.CorreWithCare/SampleHeartGate.attributes.name.accelerate=Accelerate
 entities.CorreWithCare/SampleHeartGate.attributes.description.accelerate=Shorten the collectible loading animation so that counting finishes within 5 seconds when requires is 20 or more
 
-entities.CorreWithCare/SampleHeartGate.attributes.name.directory=Texture Directory
 entities.CorreWithCare/SampleHeartGate.attributes.description.directory=Directory of the heart door textures, must end with a slash
 
 # Sample Heart Gate (Horizontal)
 
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.condition=Condition
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.condition=Unlock requirement: heartGem, strawberry, goldenStrawberry, dash, jump, or counter \n(session counter named Corre_HeartGate_(entity id))
 
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.requires=Requires
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.requires=Amount of the chosen statistic needed to unlock the gate
 
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.triggerDistance=Trigger Distance
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.triggerDistance=Distance at which the gate appears when the player approaches
 
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.loadingDistance=Loading Distance
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.loadingDistance=Distance at which the gate starts counting towards its unlock requirement
 
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.side=Side
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.side=Side of the gate the player has to be on for counting; vertical gates use left / right, horizontal gates use down / up
 
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.customColor=Color
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.customColor=Fill color of the gate body
 
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.startHidden=Start Hidden
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.startHidden=Whether the gate stays invisible until the player gets within the trigger distance
 
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.accelerate=Accelerate
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.accelerate=Shorten the collectible loading animation so that counting finishes within 5 seconds when requires is 20 or more
 
-entities.CorreWithCare/SampleHeartGateHorizontal.attributes.name.directory=Texture Directory
 entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.directory=Directory of the heart door textures, must end with a slash
 
 # Fake Transition
 
 entities.CorreWithCare/FakeTransition.placements.name.fakeTransition=Fake Transition
 
-entities.CorreWithCare/FakeTransition.attributes.name.up=Up
 entities.CorreWithCare/FakeTransition.attributes.description.up=Draw a ray upwards and treat it as a camera barrier
 
-entities.CorreWithCare/FakeTransition.attributes.name.down=Down
 entities.CorreWithCare/FakeTransition.attributes.description.down=Draw a ray downwards and treat it as a camera barrier
 
-entities.CorreWithCare/FakeTransition.attributes.name.left=Left
 entities.CorreWithCare/FakeTransition.attributes.description.left=Draw a ray to the left and treat it as a camera barrier
 
-entities.CorreWithCare/FakeTransition.attributes.name.right=Right
 entities.CorreWithCare/FakeTransition.attributes.description.right=Draw a ray to the right and treat it as a camera barrier
 
 ## Sample Dream Move Block
 
 entities.CorreWithCare/SampleDreamMoveBlock.placements.name.default=Sample Dream Move Block
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.direction=Direction
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.direction=Direction the block moves in once a player rides it
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.moveSpeed=Move Speed
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.moveSpeed=Speed of the block while moving
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.canSteer=Can Steer
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.canSteer=Allow the player to steer the block within 45 degrees
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.noCollide=No Collide
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noCollide=Pass through solids instead of crashing into them
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.noCollideSteer=No Collide Steer
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noCollideSteer=Only ignore solid collisions while steering
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.crashTime=Crash Time
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.crashTime=Seconds of pushing against an obstacle before breaking
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.regenTime=Regen Time
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.regenTime=Seconds until the block returns after breaking
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.shakeOnCollision=Shake On Collision
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.shakeOnCollision=Shake the block when it hits an obstacle
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.noDebris=No Debris
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noDebris=Skip spawning debris when the block breaks
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.oneUse=One Use
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.oneUse=Remove the block permanently after it is used
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.speed=Dream Dash Speed
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.speed=Player speed while dashing inside this block; negative makes the block bounce the player back out after entering
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.allowRedirects=Allow Redirects
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.allowRedirects=Allow dashing again inside the block to change direction
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.allowSameDirectionDash=Allow Same Direction Dash
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.allowSameDirectionDash=Requires Allow Redirects; dashing in the current direction boosts speed
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.sameDirectionSpeedMultiplier=Same Direction Speed Multiplier
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.sameDirectionSpeedMultiplier=Speed multiplier for same direction redirects
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.conserveSpeed=Conserve Speed
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.conserveSpeed=Keep the player's speed instead of resetting it to the dash speed
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.activeBackColor=Active Back Color
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.activeBackColor=Fill color while the player has the dream dash
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.disabledBackColor=Disabled Back Color
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.disabledBackColor=Fill color without the dream dash
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.activeLineColor=Active Line Color
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.activeLineColor=Line and particle tint with the dream dash
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.disabledLineColor=Disabled Line Color
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.disabledLineColor=Line and particle tint without the dream dash
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.particlePath=Particle Texture
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.particlePath=Texture used for the inner particles
 
-entities.CorreWithCare/SampleDreamMoveBlock.attributes.name.depth=Depth
 entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.depth=Render depth of the block
 
 # Sample Crumble Block
@@ -312,31 +244,22 @@ entities.CorreWithCare/SampleCrumbleBlock.placements.name.thin=Sample Crumble Bl
 entities.CorreWithCare/SampleCrumbleBlock.placements.name.dark=Sample Crumble Block (Dark)
 entities.CorreWithCare/SampleCrumbleBlock.placements.name.mosaic=Sample Crumble Block (Mosaic)
 
-entities.CorreWithCare/SampleCrumbleBlock.attributes.name.texture=Texture
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.texture=Appearance of the platform
 
-entities.CorreWithCare/SampleCrumbleBlock.attributes.name.betweenWaitTime=Wait Time Between Nodes
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.betweenWaitTime=Seconds spent blinking before it starts to move to the next node
 
-entities.CorreWithCare/SampleCrumbleBlock.attributes.name.betweenMoveTime=Move Time Between Nodes
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.betweenMoveTime=Seconds needed to travel to the next node
 
-entities.CorreWithCare/SampleCrumbleBlock.attributes.name.respawnDelay=Respawn Delay
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.respawnDelay=Total seconds it stays gone before respawning, counting the wait and the move
 
-entities.CorreWithCare/SampleCrumbleBlock.attributes.name.minCrumbleDurationOnTop=Min Crumble Duration On Top
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.minCrumbleDurationOnTop=Shortest time it takes to crumble after being stepped on
 
-entities.CorreWithCare/SampleCrumbleBlock.attributes.name.maxCrumbleDurationOnTop=Max Crumble Duration On Top
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.maxCrumbleDurationOnTop=Longest time it takes to crumble after being stepped on, if the player keeps standing on it
 
-entities.CorreWithCare/SampleCrumbleBlock.attributes.name.crumbleDurationOnSide=Side Crumble Duration
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.crumbleDurationOnSide=Time it takes to crumble after being climbed
 
-entities.CorreWithCare/SampleCrumbleBlock.attributes.name.oneUse=One Use
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.oneUse=Disappear for good instead of respawning
 
-entities.CorreWithCare/SampleCrumbleBlock.attributes.name.lightBlockingOpacity=Light Blocking Opacity
 entities.CorreWithCare/SampleCrumbleBlock.attributes.description.lightBlockingOpacity=Strength of the light the platform blocks while it exists
 
 # Trigger Triggerer
@@ -349,85 +272,58 @@ entities.CorreWithCare/TriggerTriggerer.placements.name.slider=Trigger Triggerer
 
 entities.CorreWithCare/ParticleDetonator.placements.name.default=Particle Detonator
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.particleDirectory=Texture Directory
 entities.CorreWithCare/ParticleDetonator.attributes.description.particleDirectory=Texture path of the particles\nA single texture renders as it is, numbered frames (00, 01, 02 ...) play as an animation
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.particleColors=Colors
 entities.CorreWithCare/ParticleDetonator.attributes.description.particleColors=Comma separated color list, every particle picks one at random
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.flag=Flag
 entities.CorreWithCare/ParticleDetonator.attributes.description.flag=Blows up once whenever this flag turns on, and again every time it turns on after being off
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minSpeed=Min Speed
 entities.CorreWithCare/ParticleDetonator.attributes.description.minSpeed=Shortest launch speed of the particles, in pixels per second
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxSpeed=Max Speed
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxSpeed=Fastest launch speed of the particles, in pixels per second
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minExplodeRange=Min Explode Range
 entities.CorreWithCare/ParticleDetonator.attributes.description.minExplodeRange=Smallest launch direction, in degrees\n0 points up, positive values turn clockwise\n-180 and 180 cover the whole circle
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxExplodeRange=Max Explode Range
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxExplodeRange=Biggest launch direction, in degrees\n0 points up, positive values turn clockwise\n-180 and 180 cover the whole circle
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minAfterReleaseAccelerationX=Min After Release Acceleration X
 entities.CorreWithCare/ParticleDetonator.attributes.description.minAfterReleaseAccelerationX=Smallest extra horizontal acceleration applied after launch, in pixels per second squared\nNegative values push the particles left
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxAfterReleaseAccelerationX=Max After Release Acceleration X
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxAfterReleaseAccelerationX=Biggest extra horizontal acceleration applied after launch, in pixels per second squared\nNegative values push the particles left
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minAfterReleaseAccelerationY=Min After Release Acceleration Y
 entities.CorreWithCare/ParticleDetonator.attributes.description.minAfterReleaseAccelerationY=Smallest extra vertical acceleration applied after launch, in pixels per second squared\nNegative values push the particles up
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxAfterReleaseAccelerationY=Max After Release Acceleration Y
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxAfterReleaseAccelerationY=Biggest extra vertical acceleration applied after launch, in pixels per second squared\nNegative values push the particles up
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minDeceleration=Min Deceleration
 entities.CorreWithCare/ParticleDetonator.attributes.description.minDeceleration=Smallest slowdown applied after launch, in pixels per second squared\nNegative values speed the particles up instead
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxDeceleration=Max Deceleration
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxDeceleration=Biggest slowdown applied after launch, in pixels per second squared\nNegative values speed the particles up instead
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.particleCount=Particle Count
 entities.CorreWithCare/ParticleDetonator.attributes.description.particleCount=Number of particles released by one explosion
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minAppearTime=Min Appear Time
 entities.CorreWithCare/ParticleDetonator.attributes.description.minAppearTime=Shortest fade in time of a particle
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxAppearTime=Max Appear Time
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxAppearTime=Longest fade in time of a particle
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minExistTime=Min Exist Time
 entities.CorreWithCare/ParticleDetonator.attributes.description.minExistTime=Shortest time a particle stays fully visible between fading in and fading out
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxExistTime=Max Exist Time
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxExistTime=Longest time a particle stays fully visible between fading in and fading out
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minFadeTime=Min Fade Time
 entities.CorreWithCare/ParticleDetonator.attributes.description.minFadeTime=Shortest fade out time of a particle
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxFadeTime=Max Fade Time
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxFadeTime=Longest fade out time of a particle
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minParticleRotation=Min Particle Rotation
 entities.CorreWithCare/ParticleDetonator.attributes.description.minParticleRotation=Smallest initial rotation, in degrees\n0 matches the orientation of the texture file
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxParticleRotation=Max Particle Rotation
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxParticleRotation=Biggest initial rotation, in degrees\n0 matches the orientation of the texture file
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minRotateSpeed=Min Rotate Speed
 entities.CorreWithCare/ParticleDetonator.attributes.description.minRotateSpeed=Smallest spin speed, in degrees per second\nNegative values spin the other way
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxRotateSpeed=Max Rotate Speed
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxRotateSpeed=Fastest spin speed, in degrees per second\nNegative values spin the other way
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.minFrameRate=Min Frame Rate
 entities.CorreWithCare/ParticleDetonator.attributes.description.minFrameRate=Slowest animation speed of a particle, in frames per second\n0 keeps the texture on its first frame
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.maxFrameRate=Max Frame Rate
 entities.CorreWithCare/ParticleDetonator.attributes.description.maxFrameRate=Fastest animation speed of a particle, in frames per second\n0 keeps the texture on its first frame
 
-entities.CorreWithCare/ParticleDetonator.attributes.name.depth=Depth
 entities.CorreWithCare/ParticleDetonator.attributes.description.depth=Rendering depth of the particles
 
 ## Sample Endscreen Controller
@@ -473,79 +369,52 @@ triggers.CorreWithCare/TriggerTrigger.placements.name.flag=Trigger Trigger (On F
 triggers.CorreWithCare/TriggerTrigger.placements.name.counter=Trigger Trigger (On Counter Expression)
 triggers.CorreWithCare/TriggerTrigger.placements.name.slider=Trigger Trigger (On Slider Expression)
 
-triggers.CorreWithCare/TriggerTrigger.attributes.name.argument=Condition
 triggers.CorreWithCare/TriggerTrigger.attributes.description.argument=Condition to check, written as a flags list, a counter comparison or a slider comparison
 
-triggers.CorreWithCare/TriggerTrigger.attributes.name.triggerCondition=Condition Type
 triggers.CorreWithCare/TriggerTrigger.attributes.description.triggerCondition=Which kind of expression the condition field is parsed as
 
-triggers.CorreWithCare/TriggerTrigger.attributes.name.delay=Delay
 triggers.CorreWithCare/TriggerTrigger.attributes.description.delay=Seconds to wait before the linked triggers are activated or deactivated
 
-triggers.CorreWithCare/TriggerTrigger.attributes.name.activateOnTransition=Activate On Transition
 triggers.CorreWithCare/TriggerTrigger.attributes.description.activateOnTransition=Works across the whole level instead of only while the player stands inside this trigger
 
-triggers.CorreWithCare/TriggerTrigger.attributes.name.matchPosition=Match Position
 triggers.CorreWithCare/TriggerTrigger.attributes.description.matchPosition=Move the linked triggers onto this trigger's area while it is active
 
-triggers.CorreWithCare/TriggerTrigger.attributes.name.oneUse=One Use
 triggers.CorreWithCare/TriggerTrigger.attributes.description.oneUse=Remove this trigger once it activates
 
-triggers.CorreWithCare/TriggerTrigger.attributes.name.onlyOnEnter=Only On Enter
 triggers.CorreWithCare/TriggerTrigger.attributes.description.onlyOnEnter=Never keep updating the linked triggers after the first activation
 
-triggers.CorreWithCare/TriggerTrigger.attributes.name.randomize=Randomize
 triggers.CorreWithCare/TriggerTrigger.attributes.description.randomize=Activate only one randomly picked linked trigger
 
 ## Sample Slope
 
 entities.CorreWithCare/SampleSlope.placements.name.sample_slope=Sample Slope
-entities.CorreWithCare/SampleSlope.attributes.name.tiletype=Tileset Type
 entities.CorreWithCare/SampleSlope.attributes.description.tiletype=Terrain id in the map's tileset XML, e.g. 1
-entities.CorreWithCare/SampleSlope.attributes.name.bgTexture=Background Texture
 entities.CorreWithCare/SampleSlope.attributes.description.bgTexture=Use the background tileset instead of the foreground one
-entities.CorreWithCare/SampleSlope.attributes.name.surfaceSoundIndex=Surface Sound
 entities.CorreWithCare/SampleSlope.attributes.description.surfaceSoundIndex=Footstep sound index of the slope surface
-entities.CorreWithCare/SampleSlope.attributes.name.depth=Depth
 entities.CorreWithCare/SampleSlope.attributes.description.depth=Render depth
-entities.CorreWithCare/SampleSlope.attributes.name.slideMode=Slide Mode
 entities.CorreWithCare/SampleSlope.attributes.description.slideMode=No Sliding / Allow Sliding / Force Sliding
-entities.CorreWithCare/SampleSlope.attributes.name.refillOnSlide=Refill On Slide
 entities.CorreWithCare/SampleSlope.attributes.description.refillOnSlide=Whether dashing can be refilled while sliding
-entities.CorreWithCare/SampleSlope.attributes.name.stickyDash=Sticky Dash
 entities.CorreWithCare/SampleSlope.attributes.description.stickyDash=Keep the player attached while dashing
-entities.CorreWithCare/SampleSlope.attributes.name.canJumpThrough=Can Jump Through
 entities.CorreWithCare/SampleSlope.attributes.description.canJumpThrough=Only block entities coming from the sloped side
-entities.CorreWithCare/SampleSlope.attributes.name.affectPlayerSpeed=Affect Player Speed
 entities.CorreWithCare/SampleSlope.attributes.description.affectPlayerSpeed=Slow down when running up the slope and speed up when running down
-entities.CorreWithCare/SampleSlope.attributes.name.upsideDown=Upside Down
 entities.CorreWithCare/SampleSlope.attributes.description.upsideDown=Ceiling slope, only active for players with inverted gravity (GravityHelper)
-entities.CorreWithCare/SampleSlope.attributes.name.rainbow=Rainbow
 entities.CorreWithCare/SampleSlope.attributes.description.rainbow=Animate the slope with a rainbow tint
-entities.CorreWithCare/SampleSlope.attributes.name.noRender=No Render
 entities.CorreWithCare/SampleSlope.attributes.description.noRender=Skip drawing the slope entirely
-entities.CorreWithCare/SampleSlope.attributes.name.visualOnly=Visual Only
 entities.CorreWithCare/SampleSlope.attributes.description.visualOnly=Draw the slope without any collision or player platform
 ## HD Layer Fix Check Controller
 entities.CorreWithCare/HDFixCheckController.placements.name.check=HD Layer Fix Check Controller
-entities.CorreWithCare/HDFixCheckController.attributes.name.State=Required HD Layer Fix State
 entities.CorreWithCare/HDFixCheckController.attributes.description.State=Show the postcard and return to map when the current HD Layer Fix setting is not this value
 
 ## Present Box
 
 entities.SparkyHelper/PresentBox.placements.name.PresentBox=Present Box
 
-entities.SparkyHelper/PresentBox.attributes.name.presentType=Present Type
 entities.SparkyHelper/PresentBox.attributes.description.presentType=The reward released when the box is blown up\nSingleRefill and DoubleRefill release a one-use refill\nWattsonCharge activates the bulb
 
-entities.SparkyHelper/PresentBox.attributes.name.depth=Depth
 entities.SparkyHelper/PresentBox.attributes.description.depth=Rendering depth of the box
 
-entities.SparkyHelper/PresentBox.attributes.name.textureDirectory=Texture Directory
 entities.SparkyHelper/PresentBox.attributes.description.textureDirectory=Directory of the box, debris and bow textures\nIt must end with a slash
 
-entities.SparkyHelper/PresentBox.attributes.name.flashSpriteTag=Flash Sprite Tag
 entities.SparkyHelper/PresentBox.attributes.description.flashSpriteTag=SpriteBank tag of the flash animation
 
-entities.SparkyHelper/PresentBox.attributes.name.removeDebris=Remove Debris
 entities.SparkyHelper/PresentBox.attributes.description.removeDebris=Do not spawn box debris when the box is blown up

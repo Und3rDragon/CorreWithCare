@@ -1,0 +1,420 @@
+﻿# Entities
+
+## Custom Credits
+
+entities.CorreWithCare/CustomCredits.placements.name.credits=Custom Credits
+
+## Arbitrary Outline
+
+entities.CorreWithCare/ArbitraryOutline.placements.name.outline=Arbitrary Outline
+
+## Collectible Coin
+
+entities.CorreWithCare/CollectibleCoin.placements.name.coin=Collectible Coin
+entities.CorreWithCare/CollectibleCoin.placements.name.coin_with_return=Collectible Coin (With Return)
+entities.CorreWithCare/CollectibleCoinMarker.placements.name.marker=Collectible Coin Marker
+
+## Sample Dream Block
+
+entities.CorreWithCare/SampleDreamBlock.placements.name.default=Sample Dream Block
+
+## Progress Bar
+
+triggers.CorreWithCare/ProgressBarToggle.placements.name.normal=Progress Bar Toggle
+entities.CorreWithCare/ProgressBarDefiner.placements.name.marker=Progress Bar Definer
+entities.CorreWithCare/VerticalProgressBarDefiner.placements.name.marker=Progress Bar Definer (Vertical)
+
+## Holdable Jump Through
+
+entities.CorreWithCare/HoldableJumpthruUp.placements.name.up=Holdable Jump Through (Up)
+entities.CorreWithCare/HoldableJumpthruDown.placements.name.down=Holdable Jump Through (Down)
+entities.CorreWithCare/HoldableJumpthruLeft.placements.name.left=Holdable Jump Through (Left)
+entities.CorreWithCare/HoldableJumpthruRight.placements.name.right=Holdable Jump Through (Right)
+
+## Auto Decaler
+
+entities.CorreWithCare/AutoDecaler.placements.name.autoDecaler=Auto Decaler
+
+## Decal Color Controller
+
+entities.CorreWithCare/DecalColorController.placements.name.decalColor=Decal Color Controller
+
+## Lightning Renderer Controller
+
+entities.CorreWithCare/LightningRendererController.placements.name.map=Lightning Renderer Controller (Whole Map)
+entities.CorreWithCare/LightningRendererController.placements.name.room=Lightning Renderer Controller (Per Room)
+entities.CorreWithCare/LightningRendererController.placements.name.place=Lightning Renderer Controller (Pinned)
+entities.CorreWithCare/LightningRendererController.placements.name.ids=Lightning Renderer Controller (Target IDs)
+
+## Gossip NPC
+
+entities.CorreWithCare/GossipNPC.placements.name.npc=Gossip NPC
+
+entities.CorreWithCare/GossipNPC.attributes.description.spriteName=﻿该 NPC 外观的 SpriteBank ID。在末尾加上 "/" 和动画名可同时播放该动画，例如 "theo/idle"。
+entities.CorreWithCare/GossipNPC.attributes.description.mainDialogIds=用逗号分隔的对话 ID。每次对话按顺序播放其中一条；进度在本次 session 内保留。
+entities.CorreWithCare/GossipNPC.attributes.description.gossipDialogIds=用逗号分隔的对话 ID。所有主对话播放完后，每次对话随机抽取一条。若未设置主对话，则从第一次对话起播放这些内容。
+entities.CorreWithCare/GossipNPC.attributes.description.endLevel=最后一条主对话结束后直接完成关卡，不播放闲聊对话。只设置闲聊对话时无效。
+entities.CorreWithCare/GossipNPC.attributes.description.flipX=水平镜像 NPC。
+entities.CorreWithCare/GossipNPC.attributes.description.flipY=垂直镜像 NPC。
+entities.CorreWithCare/GossipNPC.attributes.description.approachWhenTalking=让玩家在对话开始前走到该 NPC 面前（并转身面向它）。
+entities.CorreWithCare/GossipNPC.attributes.description.approachDistance=开启 "Approach When Talking" 时玩家行走的距离（像素）。
+entities.CorreWithCare/GossipNPC.attributes.description.indicatorOffsetX=交互图标的水平偏移。
+entities.CorreWithCare/GossipNPC.attributes.description.indicatorOffsetY=交互图标的垂直偏移。
+entities.CorreWithCare/GossipNPC.attributes.description.onlyIfFlag=该 NPC 可对话所必需的 session flag。留空表示始终可对话。
+entities.CorreWithCare/GossipNPC.attributes.description.onlyIfFlagInverted=取反 "Only If Flag" 的检查。
+entities.CorreWithCare/GossipNPC.attributes.description.setFlag=所有主对话播放完后设置的 session flag。留空表示不设置 flag。
+entities.CorreWithCare/GossipNPC.attributes.description.setFlagInverted=将 "Set Flag" 设为 false 而不是 true。
+entities.CorreWithCare/GossipNPC.attributes.description.customFont=用于渲染该 NPC 对话的字体名。留空则使用默认字体。
+
+# ================= Bulb Refill
+
+entities.SparkyHelper/BulbRefill.placements.name.BulbRefill=Bulb Refill
+
+entities.SparkyHelper/BulbRefill.attributes.description.sprite=Refill 贴图的 SpriteBank tag\n应在 SparkyHelper 的 Graphics/Sprites.xml 中定义\n默认值 "SparkyHelper_BulbRefill" 使用原版 Refill 的外观
+entities.SparkyHelper/BulbRefill.attributes.description.spriteColor=应用于贴图的着色
+entities.SparkyHelper/BulbRefill.attributes.description.respawnTime=Refill 被收集后重新出现所需的秒数
+entities.SparkyHelper/BulbRefill.attributes.description.onlyOnce=开启后，Refill 被收集后会销毁自身且不再重生
+entities.SparkyHelper/BulbRefill.attributes.description.outlineColor=贴图周围描边的颜色
+entities.SparkyHelper/BulbRefill.attributes.description.outlineWidth=描边宽度（像素）
+entities.SparkyHelper/BulbRefill.attributes.description.bloomAlpha=Bloom 强度
+entities.SparkyHelper/BulbRefill.attributes.description.bloomRadius=Bloom 半径
+entities.SparkyHelper/BulbRefill.attributes.description.waveFrequency=浮动动画的频率
+entities.SparkyHelper/BulbRefill.attributes.description.waveRadius=浮动动画的振幅（像素）
+entities.SparkyHelper/BulbRefill.attributes.description.waveMode=浮动动画的运动方式\n"None" 保持贴图静止\n"Clockwise" 和 "CounterClockwise" 让贴图绕实体做圆周运动
+entities.SparkyHelper/BulbRefill.attributes.description.depth=渲染深度
+
+# ================= Bulb Refill Wall
+
+entities.SparkyHelper/BulbRefillWall.placements.name.BulbRefillWall=Bulb Refill Wall
+
+entities.SparkyHelper/BulbRefillWall.attributes.description.width=墙区域的宽度（像素）
+entities.SparkyHelper/BulbRefillWall.attributes.description.height=墙区域的高度（像素）
+entities.SparkyHelper/BulbRefillWall.attributes.description.sprite=Refill 贴图的 SpriteBank tag\n应在 SparkyHelper 的 Graphics/Sprites.xml 中定义\n默认值 "SparkyHelper_BulbRefill" 使用原版 Refill 的外观
+entities.SparkyHelper/BulbRefillWall.attributes.description.spriteColor=应用于贴图的着色
+entities.SparkyHelper/BulbRefillWall.attributes.description.borderColor=墙边框的颜色\n留空则使用默认颜色
+entities.SparkyHelper/BulbRefillWall.attributes.description.borderAlpha=墙边框的不透明度
+entities.SparkyHelper/BulbRefillWall.attributes.description.innerColor=内部填充的颜色\n留空则使用默认颜色
+entities.SparkyHelper/BulbRefillWall.attributes.description.innerAlpha=内部填充的不透明度
+entities.SparkyHelper/BulbRefillWall.attributes.description.respawnTime=Refill 被收集后重新出现所需的秒数
+entities.SparkyHelper/BulbRefillWall.attributes.description.onlyOnce=开启后，Refill 被收集后会销毁自身且不再重生
+entities.SparkyHelper/BulbRefillWall.attributes.description.outlineColor=贴图周围描边的颜色
+entities.SparkyHelper/BulbRefillWall.attributes.description.outlineWidth=描边宽度（像素）
+entities.SparkyHelper/BulbRefillWall.attributes.description.bloomAlpha=Bloom 强度
+entities.SparkyHelper/BulbRefillWall.attributes.description.bloomRadius=Bloom 半径
+entities.SparkyHelper/BulbRefillWall.attributes.description.waveFrequency=浮动动画的频率
+entities.SparkyHelper/BulbRefillWall.attributes.description.waveRadius=浮动动画的振幅（像素）
+entities.SparkyHelper/BulbRefillWall.attributes.description.waveMode=浮动动画的运动方式\n"None" 保持贴图静止\n"Clockwise" 和 "CounterClockwise" 让贴图绕实体做圆周运动
+entities.SparkyHelper/BulbRefillWall.attributes.description.depth=渲染深度
+
+## Entity Pinner Extended
+
+entities.CorreWithCare/EntityPinnerExtended.placements.name.normal=Entity Pinner Extended
+
+# Entity Pinner Extended
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.adjustX=目标被吸附到的点的水平偏移（像素）
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.adjustY=目标被吸附到的点的垂直偏移（像素）
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.depth=实体的渲染深度
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.attractSpeed=目标被拉向吸附点的速度（像素/秒）
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.limits=可吸附实体的最大数量；达到该数量后，在有空位前不会吸附新目标。-1 表示不限
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.types=该吸附器吸引的实体类型名，用逗号分隔；可填短类名或完整名称
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.spriteXMLID=用于实体显示的贴图 id，留空则隐藏
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.naiveMove=直接设置目标的位置来移动它们，而不是带碰撞地移动
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.entityCounterName=设置后，为每个实体写入吸附计数器，名称为 Corre_Pinner_(name)_(entity id)_All，并为每种吸附类型各写一个计数器
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.roomCounterName=设置后，写入由所有同名吸附器共享的房间级吸附计数器，名称为 Corre_Pinner_(name)_All，并为每种吸附类型各写一个计数器
+
+entities.CorreWithCare/EntityPinnerExtended.attributes.description.collider=按 'N' 添加一个节点来创建圆形判定\n再添加一个节点即可创建自定义矩形判定
+
+## Sample Heart Gate
+
+entities.CorreWithCare/SampleHeartGate.placements.name.normal=Sample Heart Gate
+entities.CorreWithCare/SampleHeartGateHorizontal.placements.name.horizontal=Sample Heart Gate (Horizontal)
+
+# Sample Heart Gate
+
+entities.CorreWithCare/SampleHeartGate.attributes.description.condition=解锁条件：heartGem、strawberry、goldenStrawberry、dash、jump 或 counter\n（名为 Corre_HeartGate_(entity id) 的 session counter）
+
+entities.CorreWithCare/SampleHeartGate.attributes.description.requires=解锁心门所需的所选统计量数值
+
+entities.CorreWithCare/SampleHeartGate.attributes.description.triggerDistance=玩家靠近时心门开始显现的距离
+
+entities.CorreWithCare/SampleHeartGate.attributes.description.loadingDistance=心门开始累计解锁进度时的距离
+
+entities.CorreWithCare/SampleHeartGate.attributes.description.side=玩家必须位于心门的哪一侧才会计数；竖直心门使用 left / right，水平心门使用 down / up
+
+entities.CorreWithCare/SampleHeartGate.attributes.description.customColor=心门主体的填充颜色
+
+entities.CorreWithCare/SampleHeartGate.attributes.description.startHidden=心门在玩家进入触发距离前是否保持不可见
+
+entities.CorreWithCare/SampleHeartGate.attributes.description.accelerate=当 requires 大于等于 20 时，缩短收集物的加载动画，使计数在 5 秒内完成
+
+entities.CorreWithCare/SampleHeartGate.attributes.description.directory=心门贴图的目录，必须以斜杠结尾
+
+# Sample Heart Gate (Horizontal)
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.condition=解锁条件：heartGem、strawberry、goldenStrawberry、dash、jump 或 counter\n（名为 Corre_HeartGate_(entity id) 的 session counter）
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.requires=解锁心门所需的所选统计量数值
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.triggerDistance=玩家靠近时心门开始显现的距离
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.loadingDistance=心门开始累计解锁进度时的距离
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.side=玩家必须位于心门的哪一侧才会计数；竖直心门使用 left / right，水平心门使用 down / up
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.customColor=心门主体的填充颜色
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.startHidden=心门在玩家进入触发距离前是否保持不可见
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.accelerate=当 requires 大于等于 20 时，缩短收集物的加载动画，使计数在 5 秒内完成
+
+entities.CorreWithCare/SampleHeartGateHorizontal.attributes.description.directory=心门贴图的目录，必须以斜杠结尾
+
+# Fake Transition
+
+entities.CorreWithCare/FakeTransition.placements.name.fakeTransition=Fake Transition
+
+entities.CorreWithCare/FakeTransition.attributes.description.up=向上画一条射线并将其视为相机屏障
+
+entities.CorreWithCare/FakeTransition.attributes.description.down=向下画一条射线并将其视为相机屏障
+
+entities.CorreWithCare/FakeTransition.attributes.description.left=向左画一条射线并将其视为相机屏障
+
+entities.CorreWithCare/FakeTransition.attributes.description.right=向右画一条射线并将其视为相机屏障
+
+## Sample Dream Move Block
+
+entities.CorreWithCare/SampleDreamMoveBlock.placements.name.default=Sample Dream Move Block
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.direction=玩家搭乘后方块移动的方向
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.moveSpeed=方块移动时的速度
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.canSteer=允许玩家在 45 度范围内操控方块的方向
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noCollide=穿过实心块，而不是撞上它们
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noCollideSteer=仅在操控方向时忽略实心块碰撞
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.crashTime=顶着障碍物推动多少秒后破碎
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.regenTime=方块破碎后到重新出现所需的秒数
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.shakeOnCollision=方块撞到障碍物时抖动
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.noDebris=方块破碎时跳过碎屑生成
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.oneUse=方块使用后永久移除
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.speed=玩家在该方块内冲刺时的速度；为负值时，玩家进入后方块会将其弹出去
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.allowRedirects=允许在方块内再次冲刺以改变方向
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.allowSameDirectionDash=需要开启 Allow Redirects；沿当前方向冲刺会提升速度
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.sameDirectionSpeedMultiplier=同方向转向的速度倍率
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.conserveSpeed=保留玩家当前的速度，而不是重置为冲刺速度
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.activeBackColor=玩家拥有梦境冲刺时的填充颜色
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.disabledBackColor=没有梦境冲刺时的填充颜色
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.activeLineColor=拥有梦境冲刺时线条与粒子的着色
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.disabledLineColor=没有梦境冲刺时线条与粒子的着色
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.particlePath=内部粒子使用的贴图
+
+entities.CorreWithCare/SampleDreamMoveBlock.attributes.description.depth=方块的渲染深度
+
+# Sample Crumble Block
+
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.mossy=Sample Crumble Block (Mossy)
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.thin=Sample Crumble Block (Thin)
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.dark=Sample Crumble Block (Dark)
+entities.CorreWithCare/SampleCrumbleBlock.placements.name.mosaic=Sample Crumble Block (Mosaic)
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.texture=平台的贴图外观
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.betweenWaitTime=开始移动到下一个节点前闪烁的秒数
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.betweenMoveTime=移动到下一个节点所需的秒数
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.respawnDelay=消失后到重生前的总秒数，包含等待与移动的时间
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.minCrumbleDurationOnTop=被踩上后碎裂所需的最短时间
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.maxCrumbleDurationOnTop=玩家持续站在上面时，被踩上后碎裂所需的最长时间
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.crumbleDurationOnSide=被攀爬后碎裂所需的时间
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.oneUse=永久消失，不再重生
+
+entities.CorreWithCare/SampleCrumbleBlock.attributes.description.lightBlockingOpacity=平台存在时阻挡光线的强度
+
+# Trigger Triggerer
+
+entities.CorreWithCare/TriggerTriggerer.placements.name.flag=Trigger Triggerer (On Flags)
+entities.CorreWithCare/TriggerTriggerer.placements.name.counter=Trigger Triggerer (On Counter Expression)
+entities.CorreWithCare/TriggerTriggerer.placements.name.slider=Trigger Triggerer (On Slider Expression)
+
+## Particle Detonator
+
+entities.CorreWithCare/ParticleDetonator.placements.name.default=Particle Detonator
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.particleDirectory=粒子的贴图路径\n单张贴图按原样渲染，带编号的帧序列（00、01、02 ...）会作为动画播放
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.particleColors=用逗号分隔的颜色列表，每个粒子随机选取一种
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.flag=每当此 flag 开启时爆炸一次；关闭后再次开启时又会爆炸
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minSpeed=粒子发射速度的最小值（像素/秒）
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxSpeed=粒子发射速度的最大值（像素/秒）
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minExplodeRange=最小发射方向（度）\n0 指向上方，正值顺时针旋转\n-180 与 180 可覆盖整个圆周
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxExplodeRange=最大发射方向（度）\n0 指向上方，正值顺时针旋转\n-180 与 180 可覆盖整个圆周
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minAfterReleaseAccelerationX=发射后施加的最小额外水平加速度（像素/秒²）\n负值将粒子向左推
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxAfterReleaseAccelerationX=发射后施加的最大额外水平加速度（像素/秒²）\n负值将粒子向左推
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minAfterReleaseAccelerationY=发射后施加的最小额外垂直加速度（像素/秒²）\n负值将粒子向上推
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxAfterReleaseAccelerationY=发射后施加的最大额外垂直加速度（像素/秒²）\n负值将粒子向上推
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minDeceleration=发射后施加的最小减速（像素/秒²）\n负值反而会使粒子加速
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxDeceleration=发射后施加的最大减速（像素/秒²）\n负值反而会使粒子加速
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.particleCount=一次爆炸释放的粒子数量
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minAppearTime=粒子淡入时间的最小值
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxAppearTime=粒子淡入时间的最大值
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minExistTime=粒子在淡入与淡出之间保持完全可见的最短时间
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxExistTime=粒子在淡入与淡出之间保持完全可见的最长时间
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minFadeTime=粒子淡出时间的最小值
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxFadeTime=粒子淡出时间的最大值
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minParticleRotation=初始旋转角的最小值（度）\n0 与贴图文件本身的方向一致
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxParticleRotation=初始旋转角的最大值（度）\n0 与贴图文件本身的方向一致
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minRotateSpeed=自转速度的最小值（度/秒）\n负值则向反方向旋转
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxRotateSpeed=自转速度的最大值（度/秒）\n负值则向反方向旋转
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.minFrameRate=粒子动画速度的最小值（帧/秒）\n0 表示贴图停留在第一帧
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.maxFrameRate=粒子动画速度的最大值（帧/秒）\n0 表示贴图停留在第一帧
+
+entities.CorreWithCare/ParticleDetonator.attributes.description.depth=粒子的渲染深度
+
+## Sample Endscreen Controller
+
+entities.CorreWithCare/SampleEndscreenController.placements.name.controller=Sample Endscreen Controller
+
+entities.CorreWithCare/SampleEndscreenController.attributes.description.atlas=每个图层图片都从 Graphics/Atlases 下的该文件夹加载
+entities.CorreWithCare/SampleEndscreenController.attributes.description.layers=此画面的背景图层，通过 Edit Layers 按钮编辑
+entities.CorreWithCare/SampleEndscreenController.attributes.description.title=绘制在屏幕中央的标题，可以是对话 key 或纯文本
+entities.CorreWithCare/SampleEndscreenController.attributes.description.showTitle=是否绘制标题及其下划线
+entities.CorreWithCare/SampleEndscreenController.attributes.description.subText1=显示在统计数据上方的额外文本行
+entities.CorreWithCare/SampleEndscreenController.attributes.description.subText1Color=第一行额外文本的颜色
+entities.CorreWithCare/SampleEndscreenController.attributes.description.subText2=第二行额外文本，字号更小
+entities.CorreWithCare/SampleEndscreenController.attributes.description.subText2Color=第二行额外文本的颜色
+entities.CorreWithCare/SampleEndscreenController.attributes.description.music=在此画面播放的音乐事件，留空则使用原版的区域通关音乐
+entities.CorreWithCare/SampleEndscreenController.attributes.description.hideVanillaTimer=隐藏左下角的速通计时器
+entities.CorreWithCare/SampleEndscreenController.attributes.description.startX=滑入动画开始时的相机滚动位置 X
+entities.CorreWithCare/SampleEndscreenController.attributes.description.startY=滑入动画开始时的相机滚动位置 Y
+entities.CorreWithCare/SampleEndscreenController.attributes.description.centerX=滑入动画结束时的相机滚动位置 X
+entities.CorreWithCare/SampleEndscreenController.attributes.description.centerY=滑入动画结束时的相机滚动位置 Y
+entities.CorreWithCare/SampleEndscreenController.attributes.description.offsetX=为每个图层位置额外添加的偏移 X
+entities.CorreWithCare/SampleEndscreenController.attributes.description.offsetY=为每个图层位置额外添加的偏移 Y
+entities.CorreWithCare/SampleEndscreenController.attributes.description.slideDuration=滑入动画持续的时间（秒）
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requiredTime=仅在通关时间（秒）不超过此值时使用该画面，0 表示关闭该检查
+entities.CorreWithCare/SampleEndscreenController.attributes.description.showTime=显示通关时间
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requiredStrawberries=仅当收集的草莓数不少于该值时使用此画面
+entities.CorreWithCare/SampleEndscreenController.attributes.description.showStrawberries=显示草莓计数器
+entities.CorreWithCare/SampleEndscreenController.attributes.description.strawberriesColor=未收集完全部草莓时草莓计数器的颜色
+entities.CorreWithCare/SampleEndscreenController.attributes.description.strawberriesMaxColor=收集完全部草莓后草莓计数器的颜色
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requiredItemPercent=仅当收集的物品百分比不少于该值时使用该画面
+entities.CorreWithCare/SampleEndscreenController.attributes.description.showItemPercent=显示已收集物品的百分比
+entities.CorreWithCare/SampleEndscreenController.attributes.description.itemPercentColor=物品百分比低于 100% 时的颜色
+entities.CorreWithCare/SampleEndscreenController.attributes.description.itemPercentMaxColor=物品百分比达到 100% 时的颜色
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requiredFlags=仅当这些 session flag 全部激活时使用该画面，多个用逗号分隔
+entities.CorreWithCare/SampleEndscreenController.attributes.description.requirementsCheck=统计范围是仅限本章，还是整个关卡组
+entities.CorreWithCare/SampleEndscreenController.attributes.description.priority=地图中存在多个控制器时，数值较小的会优先检查
+
+# Triggers
+
+# Trigger Trigger
+
+triggers.CorreWithCare/TriggerTrigger.placements.name.flag=Trigger Trigger (On Flags)
+triggers.CorreWithCare/TriggerTrigger.placements.name.counter=Trigger Trigger (On Counter Expression)
+triggers.CorreWithCare/TriggerTrigger.placements.name.slider=Trigger Trigger (On Slider Expression)
+
+triggers.CorreWithCare/TriggerTrigger.attributes.description.argument=要检查的条件，可写成 flag 列表、counter 比较式或 slider 比较式
+
+triggers.CorreWithCare/TriggerTrigger.attributes.description.triggerCondition=条件字段按哪种表达式解析
+
+triggers.CorreWithCare/TriggerTrigger.attributes.description.delay=激活或停用关联触发器前等待的秒数
+
+triggers.CorreWithCare/TriggerTrigger.attributes.description.activateOnTransition=在整个关卡内生效，而不是仅在玩家位于此触发器内时生效
+
+triggers.CorreWithCare/TriggerTrigger.attributes.description.matchPosition=该触发器激活时将关联触发器移到它的区域内
+
+triggers.CorreWithCare/TriggerTrigger.attributes.description.oneUse=此触发器激活一次后移除
+
+triggers.CorreWithCare/TriggerTrigger.attributes.description.onlyOnEnter=首次激活后不再持续更新关联触发器
+
+triggers.CorreWithCare/TriggerTrigger.attributes.description.randomize=仅随机激活一个关联触发器
+
+## Sample Slope
+
+entities.CorreWithCare/SampleSlope.placements.name.sample_slope=Sample Slope
+entities.CorreWithCare/SampleSlope.attributes.description.tiletype=地图 tileset XML 中的地形 id，例如 1
+entities.CorreWithCare/SampleSlope.attributes.description.bgTexture=使用背景 tileset 而不是前景 tileset
+entities.CorreWithCare/SampleSlope.attributes.description.surfaceSoundIndex=斜坡表面的脚步声索引
+entities.CorreWithCare/SampleSlope.attributes.description.depth=渲染深度
+entities.CorreWithCare/SampleSlope.attributes.description.slideMode=不滑动 / 允许滑动 / 强制滑动
+entities.CorreWithCare/SampleSlope.attributes.description.refillOnSlide=滑动时冲刺是否可以补充
+entities.CorreWithCare/SampleSlope.attributes.description.stickyDash=冲刺时让玩家保持贴附在斜坡上
+entities.CorreWithCare/SampleSlope.attributes.description.canJumpThrough=只阻挡从斜面一侧过来的实体
+entities.CorreWithCare/SampleSlope.attributes.description.affectPlayerSpeed=沿斜坡向上跑时减速，向下跑时加速
+entities.CorreWithCare/SampleSlope.attributes.description.upsideDown=天花板斜坡，仅对重力反转的玩家生效（GravityHelper）
+entities.CorreWithCare/SampleSlope.attributes.description.rainbow=以彩虹色调让斜坡呈现动态变化
+entities.CorreWithCare/SampleSlope.attributes.description.noRender=完全跳过斜坡的绘制
+entities.CorreWithCare/SampleSlope.attributes.description.visualOnly=只绘制斜坡，不产生碰撞或玩家平台
+## HD Layer Fix Check Controller
+entities.CorreWithCare/HDFixCheckController.placements.name.check=HD Layer Fix Check Controller
+entities.CorreWithCare/HDFixCheckController.attributes.description.State=当前 HD Layer Fix 设置不是此值时，显示明信片并返回地图
+
+## Present Box
+
+entities.SparkyHelper/PresentBox.placements.name.PresentBox=Present Box
+
+entities.SparkyHelper/PresentBox.attributes.description.presentType=盒子被炸开时释放的奖励\nSingleRefill 与 DoubleRefill 释放一次性的 Refill\nWattsonCharge 激活灯泡
+
+entities.SparkyHelper/PresentBox.attributes.description.depth=盒子的渲染深度
+
+entities.SparkyHelper/PresentBox.attributes.description.textureDirectory=盒子、碎屑与蝴蝶结贴图的目录\n必须以斜杠结尾
+
+entities.SparkyHelper/PresentBox.attributes.description.flashSpriteTag=闪光动画的 SpriteBank tag
+
+entities.SparkyHelper/PresentBox.attributes.description.removeDebris=盒子被炸开时不生成盒子碎屑
