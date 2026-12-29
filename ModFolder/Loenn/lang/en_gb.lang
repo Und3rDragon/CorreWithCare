@@ -418,3 +418,7 @@ entities.SparkyHelper/PresentBox.attributes.description.textureDirectory=Directo
 entities.SparkyHelper/PresentBox.attributes.description.flashSpriteTag=SpriteBank tag of the flash animation
 
 entities.SparkyHelper/PresentBox.attributes.description.removeDebris=Do not spawn box debris when the box is blown up
+
+entities.CorreWithCare/DecalRegistryEditor.placements.name.controller=Decal Registry Editor
+
+entities.CorreWithCare/DecalRegistryEditor.attributes.description.registryEditor=Opens the DecalRegistry editor for the current mod

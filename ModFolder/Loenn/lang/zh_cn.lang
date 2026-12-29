@@ -418,3 +418,7 @@ entities.SparkyHelper/PresentBox.attributes.description.textureDirectory=盒子�
 entities.SparkyHelper/PresentBox.attributes.description.flashSpriteTag=闪光动画的 SpriteBank tag
 
 entities.SparkyHelper/PresentBox.attributes.description.removeDebris=盒子被炸开时不生成盒子碎屑
+
+entities.CorreWithCare/DecalRegistryEditor.placements.name.controller=Decal Registry Editor
+
+entities.CorreWithCare/DecalRegistryEditor.attributes.description.registryEditor=打开当前 Mod 的 DecalRegistry 编辑器
