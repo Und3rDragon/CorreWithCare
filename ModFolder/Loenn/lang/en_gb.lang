@@ -385,6 +385,18 @@ triggers.CorreWithCare/TriggerTrigger.attributes.description.onlyOnEnter=Never k
 
 triggers.CorreWithCare/TriggerTrigger.attributes.description.randomize=Activate only one randomly picked linked trigger
 
+# Trigger Trigger (Interaction Zone)
+
+triggers.CorreWithCare/TriggerTriggerInteractionZone.placements.name.interactionZone=Trigger Trigger (Interaction Zone)
+
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.name.indicatorX=Indicator X
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.name.indicatorY=Indicator Y
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.name.delay=Delay
+
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.description.indicatorX=Horizontal position of the Talk Component bubble, in pixels from the trigger's top-left corner
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.description.indicatorY=Vertical position of the Talk Component bubble, in pixels from the trigger's top-left corner
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.description.delay=Seconds to wait after each interaction before the linked triggers are activated
+
 ## Sample Slope
 
 entities.CorreWithCare/SampleSlope.placements.name.sample_slope=Sample Slope

@@ -385,6 +385,18 @@ triggers.CorreWithCare/TriggerTrigger.attributes.description.onlyOnEnter=首次�
 
 triggers.CorreWithCare/TriggerTrigger.attributes.description.randomize=仅随机激活一个关联触发器
 
+# Trigger Trigger (Interaction Zone)
+
+triggers.CorreWithCare/TriggerTriggerInteractionZone.placements.name.interactionZone=Trigger Trigger (Interaction Zone)
+
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.name.indicatorX=Indicator X
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.name.indicatorY=Indicator Y
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.name.delay=Delay
+
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.description.indicatorX=Talk Component 气泡的横向位置，以触发器左上角为原点，单位为像素
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.description.indicatorY=Talk Component 气泡的纵向位置，以触发器左上角为原点，单位为像素
+triggers.CorreWithCare/TriggerTriggerInteractionZone.attributes.description.delay=每次交互后等待多少秒再激活关联触发器
+
 ## Sample Slope
 
 entities.CorreWithCare/SampleSlope.placements.name.sample_slope=Sample Slope
