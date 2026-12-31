@@ -434,3 +434,23 @@ entities.SparkyHelper/PresentBox.attributes.description.removeDebris=Do not spaw
 entities.CorreWithCare/DecalRegistryEditor.placements.name.controller=Decal Registry Editor
 
 entities.CorreWithCare/DecalRegistryEditor.attributes.description.registryEditor=Opens the DecalRegistry editor for the current mod
+
+## Blocks Of Flag
+entities.CorreWithCare/FallingBlockOfFlag.placements.name.default=Falling Block Of Flag
+entities.CorreWithCare/FallingBlockOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/FallingBlockOfFlag.attributes.description.flag=Session flag required for this block to fall; otherwise it behaves as a normal solid
+entities.CorreWithCare/CrumbleBlockOfFlag.placements.name.default=Crumble Block Of Flag
+entities.CorreWithCare/CrumbleBlockOfFlag.placements.name.cliffside=Crumble Block Of Flag (Cliffside)
+entities.CorreWithCare/CrumbleBlockOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/CrumbleBlockOfFlag.attributes.description.flag=Session flag required for this platform to crumble when stepped on or climbed
+entities.CorreWithCare/DashBlockOfFlag.placements.name.default=Dash Block Of Flag
+entities.CorreWithCare/DashBlockOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/DashBlockOfFlag.attributes.description.flag=Session flag required for this block to break when dashed into; otherwise it behaves as a normal solid
+entities.CorreWithCare/DreamBlockOfFlag.placements.name.default=Dream Block Of Flag
+entities.CorreWithCare/DreamBlockOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/DreamBlockOfFlag.attributes.description.flag=Session flag that activates this dream block and allows the player to dash into it
+
+entities.CorreWithCare/ZipMoverOfFlag.placements.name.normal=Zipmover Of Flag
+entities.CorreWithCare/ZipMoverOfFlag.placements.name.moon=Zipmover Of Flag (Moon)
+entities.CorreWithCare/ZipMoverOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/ZipMoverOfFlag.attributes.description.flag=Session flag required for this block to activate when touched or stepped on

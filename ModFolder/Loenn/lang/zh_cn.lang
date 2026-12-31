@@ -434,3 +434,23 @@ entities.SparkyHelper/PresentBox.attributes.description.removeDebris=盒子被�
 entities.CorreWithCare/DecalRegistryEditor.placements.name.controller=Decal Registry Editor
 
 entities.CorreWithCare/DecalRegistryEditor.attributes.description.registryEditor=打开当前 Mod 的 DecalRegistry 编辑器
+
+## Blocks Of Flag
+entities.CorreWithCare/FallingBlockOfFlag.placements.name.default=Falling Block Of Flag
+entities.CorreWithCare/FallingBlockOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/FallingBlockOfFlag.attributes.description.flag=需要激活此 Session Flag 才能触发下落，否则作为普通固体方块
+entities.CorreWithCare/CrumbleBlockOfFlag.placements.name.default=Crumble Block Of Flag
+entities.CorreWithCare/CrumbleBlockOfFlag.placements.name.cliffside=Crumble Block Of Flag (Cliffside)
+entities.CorreWithCare/CrumbleBlockOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/CrumbleBlockOfFlag.attributes.description.flag=需要激活此 Session Flag 才能通过踩踏或攀爬触发崩碎
+entities.CorreWithCare/DashBlockOfFlag.placements.name.default=Dash Block Of Flag
+entities.CorreWithCare/DashBlockOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/DashBlockOfFlag.attributes.description.flag=需要激活此 Session Flag 才能被冲刺撞碎，否则作为普通固体方块
+entities.CorreWithCare/DreamBlockOfFlag.placements.name.default=Dream Block Of Flag
+entities.CorreWithCare/DreamBlockOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/DreamBlockOfFlag.attributes.description.flag=由此 Session Flag 决定梦块是否激活，激活后可以冲刺进入
+
+entities.CorreWithCare/ZipMoverOfFlag.placements.name.normal=Zipmover Of Flag
+entities.CorreWithCare/ZipMoverOfFlag.placements.name.moon=Zipmover Of Flag (Moon)
+entities.CorreWithCare/ZipMoverOfFlag.attributes.name.flag=Flag of Block
+entities.CorreWithCare/ZipMoverOfFlag.attributes.description.flag=需要激活此 Session Flag 才能通过触摸或踩踏触发移动
