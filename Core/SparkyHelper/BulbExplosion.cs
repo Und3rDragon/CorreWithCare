@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Reflection;
+using CorreWithCare.Entities.SparkyHelper;
 using CorreWithCare.Utils;
 using MonoMod.Utils;
 
@@ -203,6 +204,12 @@ public static class BulbExplosion
         {
             if (!Collide.Check(Probe, entity))
             {
+                continue;
+            }
+
+            if (entity is PresentBox presentBox)
+            {
+                presentBox.Explode();
                 continue;
             }
 

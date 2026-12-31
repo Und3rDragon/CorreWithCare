@@ -16,4 +16,9 @@
 		<Loop id="flash" path="flash" delay="0.06" />
 		<Anim id="disappear" path="disappear" delay="0.06" />
 	</corre_TheoSource>
+
+	<SparkyHelper_PresentFlash path="SparkyHelper/PresentBox/" start="flash">
+		<Center/>
+		<Anim id="flash" path="flash" delay="0.05" frames="0-4,5*60,6-11"/>
+	</SparkyHelper_PresentFlash>
 </Sprites>
