@@ -74,6 +74,136 @@ for _, template in ipairs(registry.Templates) do
     registry.TemplateByName[template.name] = template
 end
 
+local parameterTypeHints = {
+    animation = { frames = "frames" },
+    animationSpeed = { value = "int" },
+    banner = {
+        speed = "float",
+        amplitude = "float",
+        sliceSize = "int",
+        sliceSinIncrement = "float",
+        easeDown = "bool",
+        offset = "float",
+        onlyIfWindy = "bool",
+    },
+    smoke = { offsetX = "float", offsetY = "float", inbg = "bool" },
+    parallax = { amount = "float" },
+    sound = { event = "string" },
+    bloom = { offsetX = "float", offsetY = "float", alpha = "float", radius = "float" },
+    light = {
+        offsetX = "float",
+        offsetY = "float",
+        color = "hex",
+        alpha = "float",
+        startFade = "int",
+        endFade = "int",
+    },
+    lightOcclude = { x = "int", y = "int", width = "int", height = "int", alpha = "float" },
+    scale = { multiplyX = "float", multiplyY = "float" },
+    coreSwap = { coldPath = "string", hotPath = "string" },
+    flagSwap = { flag = "string", offPath = "string", onPath = "string" },
+    mirror = { keepOffsetsClose = "bool" },
+    staticMover = { x = "int", y = "int", width = "int", height = "int" },
+    scared = {
+        hideRange = "int",
+        showRange = "int",
+        hideFrames = "frames",
+        showFrames = "frames",
+        idleFrames = "frames",
+        hiddenFrames = "frames",
+    },
+    solid = {
+        x = "float",
+        y = "float",
+        width = "float",
+        height = "float",
+        index = "int",
+        blockWaterfalls = "bool",
+        safe = "bool",
+    },
+    depth = { value = "int" },
+
+    ["adamsaddons.rotate"] = { speed = "float", addX = "float", addY = "float", addWind = "float" },
+    ["adamsaddons.oscillate"] = { speed = "float", offset = "float", backPath = "string" },
+    ["adamsaddons.aim"] = { theo = "bool" },
+    ["adamsaddons.pendulum"] = { speed = "float", offset = "float", angle = "float" },
+    ["adamsaddons.shake"] = { delay = "float", height = "float", width = "float" },
+    ["adamsaddons.move"] = { amount = "float", width = "float", height = "float", locked = "bool" },
+    ["adamsaddons.randomize"] = {
+        frame = "bool",
+        flipX = "bool",
+        flipY = "bool",
+        rotations = "int",
+        colors = "hex list",
+        shrink = "float",
+        chance = "float",
+    },
+    ["adamsaddons.fade"] = {
+        alphaFrom = "float",
+        alphaTo = "float",
+        randomize = "bool",
+        speed = "float",
+        offset = "float",
+    },
+    ["adamsaddons.wobble"] = {
+        width = "float",
+        height = "float",
+        speed = "float",
+        offset = "float",
+        randomize = "bool",
+    },
+    ["adamsaddons.depthChange"] = {
+        depthFrom = "int",
+        depthTo = "int",
+        speed = "float",
+        relativeX = "bool",
+    },
+    ["adamsaddons.playerAttach"] = {
+        offsetX = "float",
+        offsetY = "float",
+        facing = "bool",
+        hairOffset = "bool",
+        copyScale = "bool",
+        flag = "string",
+        preSpawn = "bool",
+    },
+    ["adamsaddons.cameraAttach"] = { offsetX = "float", offsetY = "float", flag = "string", preSpawn = "bool" },
+    ["adamsaddons.debris"] = { path = "string", sound = "string", fromPlayer = "bool", fromBadeline = "bool" },
+    ["adamsaddons.global"] = { transitionUpdate = "bool", frozenUpdate = "bool", pauseUpdate = "bool" },
+    ["adamsaddons.animateOnFlag"] = { flag = "string", singleFrame = "bool" },
+    ["adamsaddons.mouseAttach"] = { offsetX = "float", offsetY = "float", flag = "string" },
+
+    XaphanHelper_flagsHide = { flags = "string", room = "string", inverted = "bool" },
+    ["koseihelper.kill"] = { offsetX = "float", offsetY = "float", width = "float", height = "float" },
+    ["koseihelper.moving"] = {
+        xSpeed = "float",
+        ySpeed = "float",
+        moveWithWind = "bool",
+        collideWithSolids = "bool",
+        width = "float",
+        height = "float",
+        offsetX = "float",
+        offsetY = "float",
+    },
+    ["koseihelper.trail"] = { color = "hex", duration = "float", spawnInterval = "float" },
+}
+
+for name, types in pairs(parameterTypeHints) do
+    local template = registry.TemplateByName[name]
+
+    if template then
+        template.parameterTypes = types
+    end
+end
+
+function registry.getParameterTypeHint(attributeName, parameterKey)
+    local template = registry.TemplateByName[attributeName]
+
+    if template and template.parameterTypes then
+        return template.parameterTypes[parameterKey]
+    end
+end
+
 local dependencyPrefixes = {
     { "adamsaddons.", "AdamsAddons" },
     { "koseihelper.", "KoseiHelper" },

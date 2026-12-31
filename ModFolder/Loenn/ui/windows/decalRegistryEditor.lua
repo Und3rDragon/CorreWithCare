@@ -270,7 +270,9 @@ local function buildFormData(state)
                     tooltipText = "Clear the key to remove this parameter when applying the registry.",
                 }
                 parameterFields[valueName] = {
+                    fieldType = "CorreWithCare.decalRegistryParamValue",
                     displayName = "Value " .. index,
+                    placeholder = registry.getParameterTypeHint(attribute.name, param.key) or "",
                 }
 
                 table.insert(parameterOrder, keyName)
